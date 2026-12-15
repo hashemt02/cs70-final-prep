@@ -93,6 +93,11 @@ nav{flex-shrink:1;min-width:0}
 [data-theme=dark]:not(.paper-white) #chat .msg img{filter:invert(.906) hue-rotate(180deg) brightness(1.06)}
 #chat{width:min(400px,94vw)}#messages{max-height:46vh}#chat .quick{gap:6px;margin-top:8px}#chat .quick button{font-size:.79rem;padding:6px 9px}#chat form{margin-top:10px}#chat .connect{margin:12px 0 0;padding:9px 12px}#chat .connect summary{font-size:.84rem}#chat .connect p{font-size:.82rem;background:none!important;padding:0;margin:9px 0}
 @media(max-width:640px){#chat{left:3vw;right:3vw;bottom:8px;max-height:76vh}#messages{max-height:34vh}}
+
+.fields{display:grid;gap:10px}.fields label{font-weight:600;font-size:.92rem}.fields .answer,.fields select{width:100%;max-width:560px;box-sizing:border-box}.fields details{margin:4px 0}.integral{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.integral .answer{width:130px}.integral .answer:last-child{flex:1 1 200px;width:auto}
+.ideas{margin:10px 0;padding-left:20px}.ideas li{margin:6px 0}.ideas .found b{color:#15803d}.ideas .missing b{color:#b91c1c}[data-theme=dark] .ideas .found b{color:#6ee7a0}[data-theme=dark] .ideas .missing b{color:#fca5a5}
+.review{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:12px 0;padding:14px;border-radius:10px;background:var(--subtle,#f3f6fc)}[data-theme=dark] .review{background:#1c283c}[id^=result] p{margin:8px 0}
+.partWhy>div{margin-top:8px}
 </style></head><body><section id="lock"><div class="logo">70</div><small>CS 70 &nbsp; / &nbsp; FALL 2026</small><h1>Final exam prep</h1><p id="notice">Open your private link to read the workbook. You can also paste the complete link below. Your browser unlocks the course files on this device.</p><form id="unlock"><input aria-label="Private link" type="password" required placeholder="Paste your private link here." autocomplete="off"><button class="primary">Open workbook</button></form></section><div id="app" hidden><header></header><aside></aside><main></main><section id="chat" hidden></section><dialog></dialog></div><script>let offline;/*OFFLINE*/
 let exams=[],past=[],chosenExams,chosenTopics,needle='',paperIndex={},topicNames={},exMatches=[],exOrder='shuffle',exAmount=5,exMinutes=0
 function themeInit(){
@@ -239,6 +244,137 @@ function archiveQuestion(){
  <div class="card blue"><h3>How did you do?</h3><p>Compare every part of your work with the official solution before marking the question complete.</p><div class="row marg">${btn('I need more practice',"grade('retry')",'outline')}${btn('I got it right →',"grade('ok')",'primary')}</div></div>`
 }
 
+// Math reader: turns a typed answer into a function of its variables.
+function erfc(x){const z=Math.abs(x);let r
+ if(z<2.5){let t=z,s=z;for(let n=1;n<80;n++){t*=-z*z/n;s+=t/(2*n+1)}r=1-2/Math.sqrt(Math.PI)*s}
+ else{let f=0;for(let k=60;k>0;k--)f=k/2/(z+f);r=Math.exp(-z*z)/Math.sqrt(Math.PI)/(z+f)}
+ return x<0?2-r:r}
+const mathFns={sqrt:Math.sqrt,phi:x=>erfc(-x/Math.SQRT2)/2,exp:Math.exp,ln:Math.log,log:Math.log,abs:Math.abs,
+ c:(n,k)=>{if(!Number.isInteger(n)||!Number.isInteger(k)||k<0||k>n||n<0)return Number.isInteger(n)&&Number.isInteger(k)&&n>=0?0:NaN;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r<9e15?Math.round(r):r}}
+function fact(n){if(!Number.isInteger(n)||n<0||n>170)return NaN;let r=1;for(let i=2;i<=n;i++)r*=i;return r}
+function cleanMath(s){
+ const sup='⁰¹²³⁴⁵⁶⁷⁸⁹⁻ⁿᵏ',plain='0123456789-nk'
+ s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ⁿᵏ]+/g,m=>'^('+[...m].map(c=>plain[sup.indexOf(c)]).join('')+')')
+ s=s.replace(/\\left|\\right|\$/g,'').replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,'(($1)/($2))').replace(/\\d?binom\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,'C($1,$2)').replace(/\\(cdot|times)/g,'*').replace(/\\(sqrt|Phi|pi|ln)/g,'$1').replace(/[{[]/g,'(').replace(/[}\]]/g,')')
+ return s.replace(/[−–—]/g,'-').replace(/[×·∙⋅∗]/g,'*').replace(/÷/g,'/').replace(/√/g,' sqrt ').replace(/[Φφϕ]/g,' phi ').replace(/π/g,' pi ').replace(/∞/g,' inf ').replace(/½/g,'(1/2)').replace(/¼/g,'(1/4)').replace(/¾/g,'(3/4)').replace(/\*\*/g,'^')
+}
+function readMath(text,vars=[]){
+ const toks=[],stack=[];let s=cleanMath(text),i=0
+ while(i<s.length){
+ const rest=s.slice(i);let m
+ if(m=rest.match(/^\s+/)){i+=m[0].length;continue}
+ if(m=rest.match(stack.at(-1)?/^(\d+\.?\d*|\.\d+)/:/^(\d{1,3}(?:,\d{3})+(?!\d)(?:\.\d+)?|\d+\.?\d*|\.\d+)/)){toks.push({n:+m[0].replaceAll(',','')});i+=m[0].length;continue}
+ if(m=rest.match(/^(sqrt|phi|exp|ln|log|abs|choose|pi|infinity|inf)/i)){const w=m[0].toLowerCase();toks.push(w==='pi'?{n:Math.PI}:w.startsWith('inf')?{n:Infinity}:w==='choose'?{ch:1}:{fn:w});i+=m[0].length;continue}
+ if(m=rest.match(/^[a-z]/i)){
+ const c=m[0],v=vars.find(x=>x===c)||vars.find(x=>x.toLowerCase()===c.toLowerCase())
+ if(/^c\s*\(/i.test(rest)&&!v)toks.push({fn:'c'})
+ else if(v)toks.push({v})
+ else if(c==='e')toks.push({n:Math.E})
+ else if(/c/i.test(c))toks.push({ch:1})
+ else throw Error(c)
+ i++;continue}
+ if('+-*/^!(),%'.includes(s[i])){
+ if(s[i]==='(')stack.push(toks.at(-1)?.fn==='c');if(s[i]===')')stack.pop()
+ toks.push({o:s[i]});i++;continue}
+ throw Error(s[i])
+ }
+ let p=0;const at=o=>toks[p]?.o===o,eat=o=>{if(!at(o))throw Error('paren');p++}
+ const add=()=>{let a=mul();while(at('+')||at('-')){const o=toks[p++].o,l=a,r=mul();a=o==='+'?e=>l(e)+r(e):e=>l(e)-r(e)}return a}
+ const starts=()=>{const t=toks[p];return t&&(t.o==='('||t.n!==undefined||t.v||t.fn)}
+ const mul=()=>{let a=neg();for(;;){if(at('*')||at('/')){const o=toks[p++].o,l=a,r=neg();a=o==='*'?e=>l(e)*r(e):e=>l(e)/r(e)}else if(starts()){const l=a,r=pow();a=e=>l(e)*r(e)}else return a}}
+ const neg=()=>{if(at('-')){p++;const a=neg();return e=>-a(e)}if(at('+')){p++;return neg()}return pow()}
+ const pow=()=>{const a=post();if(at('^')){p++;const b=neg();return e=>Math.pow(a(e),b(e))}return a}
+ const post=()=>{let a=atom();for(;;){if(at('!')){p++;const l=a;a=e=>fact(l(e))}else if(at('%')){p++;const l=a;a=e=>l(e)/100}else if(toks[p]?.ch){p++;const l=a,r=atom();a=e=>mathFns.c(l(e),r(e))}else return a}}
+ const atom=()=>{const t=toks[p++];if(!t)throw Error('end')
+ if(t.n!==undefined)return()=>t.n
+ if(t.v)return e=>e[t.v]
+ if(t.o==='('){const a=add();if(toks[p]?.ch){p++;const b=add();eat(')');return e=>mathFns.c(a(e),b(e))}eat(')');return a}
+ if(t.fn){if(t.fn==='c'){eat('(');const a=add();eat(',');const b=add();eat(')');return e=>mathFns.c(a(e),b(e))}const a=at('(')?atom():post();return e=>mathFns[t.fn](a(e))}
+ throw Error('order')}
+ const f=add();if(p<toks.length)throw Error('extra');return f
+}
+// A student may write "P(X = 2) = 6/36 = 1/6". The last readable side is the answer.
+function readAnswer(text,vars){
+ const sides=text.split(/=|≈|~|:|\bis\b|\n/i).map(x=>x.trim().replace(/[.,;]$/,'')).filter(Boolean).reverse()
+ for(const s of sides)try{return {f:readMath(s,vars),s}}catch{}
+ return null
+}
+const near=(a,b,t=1e-9)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t*Math.max(Math.abs(a),Math.abs(b),1e-12)
+const pretty=x=>Number.isInteger(x)&&Math.abs(x)<1e15?String(x):Math.abs(x)>=1e6||Math.abs(x)<1e-4?x.toExponential(4):String(+x.toPrecision(6))
+function samples(v){const ks=Object.keys(v||{});return ks.length?v[ks[0]].map((_,i)=>Object.fromEntries(ks.map(k=>[k,v[k][i]]))):[{}]}
+const res=(s,m='')=>({s,m})
+function gradeExpr(f,text){
+ const vars=Object.keys(f.v||{}),got=readAnswer(text,vars)
+ if(!got)return res('unread','I could not read this as a math expression, so I did not grade it. '+(vars.length?'Use only '+vars.join(', ')+' and numbers. ':'')+'For example, you can write C(10,3)/2^5, 4!, sqrt(2) or 0.25. Put your sentences in the reasoning box.')
+ const env=samples(f.v),run=s=>{const g=readMath(s,vars);return env.map(g)},x=env.map(got.f),a=run(f.a)
+ if(x.some(v=>Math.abs(v)===Infinity))return res('wrong','Your expression is much larger than the correct answer, or it divides by zero.')
+ if(x.some(Number.isNaN))return res('unread','This expression does not have a value. Check for a factorial or a square root of a number that is not allowed.')
+ const eq=(u,v,t)=>u.every((z,i)=>near(z,v[i],t)||Math.abs(z-v[i])<1e-13&&Math.abs(v[i])<1e-13)
+ if(eq(x,a)||(f.alt||[]).some(s=>eq(x,run(s))))return res('right')
+ for(const [s,m] of f.w||[])if(eq(x,run(s)))return res('wrong',m)
+ const lit=cleanMath(got.s).match(/^\s*-?(\d*)\.(\d+)\s*(%?)\s*$/),dec=/\.\d/.test(got.s)
+ if(!vars.length&&dec){
+ const unit=lit?10**-lit[2].length/(lit[3]?100:1)*.5000001:0,sig=lit?(lit[1]+lit[2]).replace(/^0+/,'').length:3
+ const round=v=>lit?Math.abs(x[0]-v)<=unit:near(x[0],v,.003)
+ if(round(a[0]))return sig>1?res('right','This is a rounded value of the exact answer.'):res('wrong','This is close, but it is rounded too much to check. Write the exact expression or keep at least two significant digits.')
+ for(const [s,m] of f.w||[])if(sig>1&&round(run(s)[0]))return res('wrong',m)
+ }
+ if(f.p===1&&x.some(v=>v<0||v>1.0000000001))return res('wrong','A probability has to be between 0 and 1. '+(vars.length?'Your expression leaves that range.':'Your answer is '+pretty(x[0])+'.'))
+ if(f.p===2&&x.some(v=>Math.abs(v)>1.0000000001))return res('wrong','A correlation has to be between −1 and 1.')
+ const all=g=>a.every((v,i)=>near(x[i],g(v)))
+ if(f.p===1&&all(v=>1-v))return res('wrong','You found the probability of the opposite event. Subtract your answer from 1.')
+ if(all(v=>-v))return res('wrong','The size is right, but the sign is wrong.')
+ if(all(v=>1/v))return res('wrong','Your fraction is upside down.')
+ if(all(v=>v*v))return res('wrong','Your answer is the square of the correct value.')
+ if(a.every(v=>v>0)&&all(Math.sqrt))return res('wrong','Your answer is the square root of the correct value.')
+ const k=x[0]/a[0]
+ if(a.every((v,i)=>v&&near(x[i]/v,k))){
+ for(let n=2;n<=24;n++){if(near(k,n))return res('wrong',`Your answer is ${n} times the correct value. Check whether you counted something more than once or left out a division by ${n}.`);if(near(k,1/n))return res('wrong',`Your answer is the correct value divided by ${n}. Check whether you left out some cases or divided when you did not need to.`)}
+ }
+ return res('wrong',vars.length?'Your expression does not equal the correct one. I tested both with the same numbers for '+vars.join(', ')+', and they gave different values.':`I read your answer as ${pretty(x[0])}. The correct value is ${pretty(a[0])}. This does not match a common mistake that I know, so compare your steps with the reasoning below.`)
+}
+function gradePmf(f,text){
+ const got={},bad='Write each value with its probability, for example 0: 1/2, 1: 1/2.'
+ for(const part of text.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean)){
+ const m=cleanMath(part).match(/^(?:p\w*\s*\(\s*\w\s*=\s*)?\(?\s*(-?\d+)\s*\)?\s*(?::|->|→|=|with probability|w\.?p\.?)\s*(.+)$/i)
+ try{got[+m[1]]=readMath(m[2])({})}catch{return res('unread','I could not read “'+part+'”. '+bad)}
+ }
+ const a=Object.fromEntries(Object.entries(f.a).map(([k,v])=>[k,readMath(v)({})])),out=[],sum=Object.values(got).reduce((x,y)=>x+y,0)
+ const ok=(x,y)=>near(x,y)||Math.abs(x-y)<.00051&&String(x).length>4
+ if(Math.abs(sum-1)>.002)out.push('Your probabilities add to '+pretty(sum)+'. They have to add to 1.')
+ for(const k in got)if(!(k in a)&&got[k])out.push(k+' is not a possible value of this variable.')
+ for(const k in a)if(!(k in got))out.push('You left out the value '+k+'.');else if(!ok(got[k],a[k]))out.push('The probability of the value '+k+' is wrong. Find every outcome that gives '+k+' and add their probabilities.')
+ return out.length?res('wrong',out.join(' ')):res('right')
+}
+function integrate(lo,hi,g){
+ const h=hi===Infinity?t=>t>=1?0:(g(lo+t/(1-t))/(1-t)**2||0):g,A=hi===Infinity?0:lo,B=hi===Infinity?1:hi,n=4000,d=(B-A)/n
+ let s=0;for(let i=0;i<n;i++)for(const [u,w] of [[-.7745966692414834,5],[0,8],[.7745966692414834,5]])s+=w*h(A+d*(i+.5+u/2))
+ return s*d/18
+}
+function gradeIntegral(f,v){
+ const text=(v.f||'').replace(/\bd\s*[a-z]\s*$/i,'').replace(/^\s*∫/,''),letters=[...new Set(text.replace(/sqrt|exp|ln|phi|pi/gi,' ').match(/[a-z]/gi)||[])].filter(c=>c!=='e')
+ if(letters.length>1)return res('unread','Use only the letter x in the function. Write the single integral, not a double integral.')
+ const value=(lo,hi,g,vs)=>integrate(readMath(lo)({}),readMath(hi)({}),(h=>x=>h({[vs]:x}))(readMath(g,[vs])))
+ let x;try{x=value(v.lo,v.hi,text,letters[0]||'x')}catch{return res('unread','I could not read this integral. For example, write 0 and inf as the limits and e^(-x/2)/2 as the function.')}
+ if(!Number.isFinite(x))return res('wrong','This integral does not have a finite value.')
+ if(near(x,value(...f.a,'x'),1e-5))return res('right','Your integral has the correct value, '+pretty(x)+'.')
+ for(const w of f.w||[])if(near(x,value(w[0],w[1],w[2],'x'),1e-5))return res('wrong',w[3])
+ if(x<0||x>1)return res('wrong','Your integral equals '+pretty(x)+', but it has to be a probability between 0 and 1.')
+ const A=f.a.slice(0,2).map(s=>readMath(s)({})),B=[v.lo,v.hi].map(s=>readMath(s)({}))
+ return res('wrong',`Your integral equals ${pretty(x)}. The correct value is ${pretty(value(...f.a,'x'))}. `+(near(A[0],B[0])&&near(A[1],B[1])?'Your limits are the ones used in the solution, so check the function inside. It should be a density multiplied by a conditional probability.':'Check the limits first. They have to cover every value that the variable you condition on can take.'))
+}
+function gradeProof(f,text){
+ const low=text.toLowerCase(),steps=f.s.map(([t,r])=>[t,RegExp(r,'i').test(low)]),miss=steps.filter(s=>!s[1]).length
+ return {s:'idea',m:miss?`I did not find ${miss} of the ${steps.length} ideas that this proof needs.`:'I found every idea that this proof needs.',steps}
+}
+function gradeField(f,v){
+ if(f.t==='integral')return v?.lo?.trim()&&v?.hi?.trim()&&v?.f?.trim()?gradeIntegral(f,v):res('blank')
+ if(!v?.trim())return res('blank')
+ if(f.t==='pick')return v===f.a?res('right'):res('wrong',f.w?.[v]||`You chose “${v}”. The correct choice is “${f.a}”.`)
+ return {expr:gradeExpr,pmf:gradePmf,proof:gradeProof}[f.t](f,v)
+}
+if(typeof module!=='undefined')module.exports={gradeField,readMath,samples,near}
+
 let checkedNow=new Set(),talks={},tutorBusy=null,hintStep={}
 function topicInfo(n,q){
  const e=data.archive.extra[n]
@@ -247,22 +383,73 @@ function topicInfo(n,q){
  return {id:n,title:t.title,rule:t.p[2],more:t.more,formula:t.formula,refs:t.refs}
 }
 function officialPages(q){return q.sol.length?q.sol:q.official||(q.match?byId[q.match].sol:[])||[]}
-function autoResults(q){
- if(q.kind!=='Mock final')return []
- return L[q.topics[0]].ans.map((a,i)=>({i,name:partname(a[0]),target:a[3],value:S.work[q.id]?.[q.parts[i]]||'',hint:a[1],why:a[2]}))
+function autoResults(q){return partsOf(q).map((r,i)=>({i,name:partname(r.p),hint:r.hint,why:r.why})).filter(r=>r.why)}
+
+const tfOptions={true:'True',false:'False'},sizeOptions={f:'Finite',c:'Countably infinite',u:'Uncountably infinite'},halfOptions={'<0.5':'< 0.5','=0.5':'= 0.5','>0.5':'> 0.5',unknown:'Not enough information'}
+function partsOf(q){
+ const K=data.keys[q.id]
+ if(K)return Object.entries(K).map(([p,d])=>({p,f:d.f,why:d.why,hint:''}))
+ if(q.kind!=='Mock final')return q.parts.map(p=>({p,f:[],why:'',hint:''}))
+ const same=data.keys[q.match]
+ return L[q.topics[0]].ans.map(([p,hint,why,target])=>{
+ const [a,n]=p.split('.'),d=same?.[a]
+ let f=d?(n?d.f.filter(x=>x.l.startsWith('('+n+')')):d.f):[]
+ if(!d&&target){const o=[tfOptions,sizeOptions,halfOptions].find(o=>target in o);f=[o?{t:'pick',l:'Choose an answer',o:Object.values(o),a:o[target],w:{}}:{t:'expr',l:'Final answer',a:target,w:[]}]}
+ return {p,f,hint,why}})
 }
-function sameAnswer(value,correct){
- const val=value.trim().replaceAll('−','-').replaceAll(' ','').replaceAll(',','')
- const frac=s=>{if(!/^-?(?:\d+\.?\d*|\.\d+)(?:\/\d+)?$/.test(s))return NaN;let [n,d=1]=s.split('/');return Number(n)/Number(d)}
- return val===correct||Math.abs(frac(val)-frac(correct))<.000001
+function fieldValue(q,p,j,f){const w=S.work[q.id]||{},k=p+'#'+j;return f.t==='integral'?{lo:w[k+'.lo'],hi:w[k+'.hi'],f:w[k+'.f']}:w[k]}
+function gradePart(q,r){
+ const all=r.f.map((f,j)=>({f,...gradeField(f,fieldValue(q,r.p,j,f))})),has=s=>all.some(x=>x.s===s)
+ return {all,s:!all.length?'none':all.every(x=>x.s==='blank')?'blank':['wrong','unread','blank','idea'].find(has)||'right'}
+}
+const verdicts={right:['Your answer is correct.','good'],wrong:['Your answer is not correct.','bad'],unread:['I could not read your answer.','bad'],blank:['You have not answered this yet.',''],idea:['I checked your proof for the required ideas.',''],none:['I cannot grade this part by myself.','']}
+function reviewHtml(q,r,open){
+ const g=gradePart(q,r),some=g.all.some(x=>x.s!=='blank'),many=g.all.length>1
+ const lines=g.all.map(x=>{
+ if(many&&x.s==='blank')return para(x.f.l+': You have not answered this yet.')
+ const head=many?x.f.l+': '+{right:'This is correct. ',wrong:'This is not correct. ',unread:'',idea:''}[x.s]:''
+ return (head||x.m?para(head+(x.m||'')):'')+(x.steps?`<ul class="ideas">${x.steps.map(([t,ok])=>`<li class="${ok?'found':'missing'}"><b>${ok?'Found':'Not found'}.</b> ${esc(t)}</li>`).join('')}</ul><p class="small">This check only looks for words that go with each idea. It cannot tell whether your argument is valid. Read your proof against the official solution as well.</p>`:'')}).join('')
+ const v=verdicts[many&&g.s==='blank'&&some?'blank':g.s],label=many&&g.s==='wrong'?'Part of your answer is not correct.':many&&g.s==='blank'&&some?'You have not finished this part.':v[0]
+ const body=r.why?g.s==='right'?`<strong>Why is this correct?</strong>${para(r.why)}`:`<details ${open?'open':''}><summary>${g.s==='wrong'?'Show the correct reasoning.':'Show the solution and the reasoning.'}</summary>${para(r.why)}</details>`:''
+ return tag(label,v[1])+(g.s==='none'?'':g.s==='blank'&&!some?'':lines)+`<div class="why">${body}</div>`
+}
+function reviewWords(q){return partsOf(q).filter(r=>r.f.length).map(r=>{const g=gradePart(q,r);return partname(r.p)+': '+verdicts[g.s][0]+g.all.filter(x=>x.m).map(x=>' '+x.m).join('')+(g.s==='blank'?'':' '+r.why)}).join('\n\n')}
+let reviews={},texts=null
+async function loadTexts(){return texts??=offline?offline.texts:JSON.parse(new TextDecoder().decode(await decrypt('text.bin')))}
+function writtenCard(q,graded){
+ const work=myWork(q),r=reviews[q.id]
+ return `<div class="card"><h3>${graded?'Do you want your written reasoning reviewed too?':'Review of your written work'}</h3>${graded?'':para('This question has no automatic answer key in the workbook, so the page cannot tell by itself whether your work is right. Claude can read your work and the official solution, and explain what is right and what went wrong.')}${work||graded?'':para('You have not written any work yet. Write your answer above first.')}
+ <div id="aiReview" aria-live="polite">${r?`<div class="review">${rich(r.text||'Claude is reading your work.')}</div>`:''}</div>
+ <div class="row marg">${tutorKey()?btn(r?'Review my work again':'Review my work with Claude','reviewWork()','primary',work&&!tutorBusy?'':'disabled'):''}${btn('Copy a review request','copyReview(this)',tutorKey()?'outline':'primary')}${tutorKey()?'':btn('Connect a Claude API key',"if($('#chat').hidden)toggleChat();$('#chat .connect').open=true",'link')}</div>
+ <p class="small">The copied request includes the question, the official solution and your work. Paste it into any Claude or ChatGPT chat. A free account is enough. If you worked on paper, add a photo there.</p></div>`
+}
+function drawReview(){const p=$('#aiReview'),r=active&&reviews[active.id];if(p&&r)p.innerHTML=`<div class="review">${rich(r.text||'Claude is reading your work.')}</div>`}
+const reviewAsk='Review my own work on this question. Go through it part by part. For each part, start with Correct, Partly correct, Not correct or Not answered. If it is correct, explain why my reasoning works and name any missing justification. If it is not correct, point to the first step that goes wrong, explain why it is wrong and show how to fix it. Judge a different valid method as correct. Do not only repeat the official solution.'
+async function reviewWork(){
+ const q=active,name=q.id,t=talk(name);if(tutorBusy||!myWork(q))return
+ t.shown.push({me:true,text:'Review my written work.'})
+ await askClaude(reviewAsk,name,t,r=>{reviews[name]=r;drawReview()})
+ if(active===q)drawSolution()
+}
+async function reviewRequest(q){
+ const [question,solution]=(await loadTexts())[q.id]||['','']
+ return `I am studying for the CS 70 final at UC Berkeley. ${reviewAsk}\n\nThe question and the solution were copied from a PDF, so fractions, exponents and symbols may be out of order. Use the context to read them. If something is not clear, tell me. Write in plain, complete sentences.\n\nQUESTION: ${q.title} (${q.ref})\n${question}\n\nOFFICIAL SOLUTION\n${solution}\n\nMY WORK\n${myWork(q)||'(I will attach a photo or type my work here.)'}`
+}
+async function copyReview(b){
+ const q=active
+ try{const s=await reviewRequest(q)
+ try{await navigator.clipboard.writeText(s);b.textContent='Copied. Paste it into a chat.'}
+ catch{b.closest('.card').insertAdjacentHTML('beforeend',`<p>Your browser did not allow copying. Select this text and copy it.</p><textarea rows="8" readonly onclick="this.select()">${esc(s)}</textarea>`)}
+ }catch{b.textContent='The text did not load. Try again.'}
 }
 function solutionPanel(q){
- if(!checkedNow.has(q.id))return `<div class="card blue"><h3>Are you ready to check this question?</h3><p>You can check this question now. You do not have to finish the rest of the set first.</p><div class="row marg">${btn('Check solution','checkSolution()','primary')}${btn('Give me a hint first',"openTutor('hint')",'outline')}</div></div>`
- const m=autoResults(q),pages=officialPages(q),same=q.kind==='Mock final'&&q.match&&!q.official
- return `<div class="row spread"><h2>Solution and explanation</h2>${btn('Hide solution','hideSolution()','link')}</div>
- ${m.length?`<div class="card"><h3>What is the answer, and why?</h3>${m.map(r=>`<div class="partWhy"><div class="row"><strong>${r.name}</strong>${r.target&&r.value?tag(sameAnswer(r.value,r.target)?'Your answer is correct.':'Your answer does not match.',sameAnswer(r.value,r.target)?'good':'bad'):''}</div>${para(r.why)}</div>`).join('')}</div>`:''}
- ${pages.length?`<h3>${same?'This is the course solution to the same problem.':'This is the official course solution.'}</h3><p class="small">Compare every step with your own work. The solution includes the course's reasoning for each part.</p><div class="problem">${pages.map(f=>img(f,q.ref+' solution')).join('')}</div>`:''}
- <div class="card"><h3>Why does this method work?</h3>${q.topics.map(n=>{const t=topicInfo(n,q);return `<div class="partWhy"><strong>${esc(t.title)}</strong>${para(t.rule)}${t.formula?`<div class="formula">${esc(t.formula)}</div>`:''}${t.more.map(para).join('')}${t.refs.length?refs(t):''}</div>`}).join('')}<div class="row marg">${btn('Ask the tutor to explain why',"openTutor('why')",'primary')}${btn('Check my written work',"openTutor('check')",'outline')}</div></div>`
+ if(!checkedNow.has(q.id))return `<div class="card blue"><h3>Are you ready to check your work?</h3><p>You can check this question now. You do not have to finish the rest of the set first. The review starts with your own answers and explains why each one is right or wrong.</p><div class="row marg">${btn('Check solution','checkSolution()','primary')}${btn('Give me a hint first',"openTutor('hint')",'outline')}</div></div>`
+ const rows=partsOf(q),graded=rows.filter(r=>r.f.length),pages=officialPages(q),same=q.kind==='Mock final'&&q.match&&!q.official,shown=rows.filter(r=>r.f.length||r.why),right=graded.filter(r=>gradePart(q,r).s==='right').length
+ return `<div class="row spread"><h2>Review of your solution</h2><div class="row">${btn('Check again','checkSolution()','outline')}${btn('Hide','hideSolution()','link')}</div></div>
+ ${shown.length?`<div class="card"><h3>${graded.length?`${right} of ${graded.length} graded ${graded.length===1?'part is':'parts are'} correct.`:'What is the answer, and why?'}</h3>${shown.map(r=>`<div class="partWhy"><strong>${partname(r.p)}</strong><div>${reviewHtml(q,r,true)}</div></div>`).join('')}</div>`:''}
+ ${writtenCard(q,graded.length===rows.length)}
+ ${pages.length?`<details ontoggle="hydrate()"><summary>Show the official ${same?'solution to the same problem':'course solution'}.</summary><div class="problem">${pages.map(f=>img(f,q.ref+' solution')).join('')}</div></details>`:''}
+ <details><summary>Why does this method work?</summary>${q.topics.map(n=>{const t=topicInfo(n,q);return `<div class="partWhy"><strong>${esc(t.title)}</strong>${para(t.rule)}${t.formula?`<div class="formula">${esc(t.formula)}</div>`:''}${t.more.map(para).join('')}${t.refs.length?refs(t):''}</div>`}).join('')}<div class="row marg">${btn('Ask the tutor to explain why',"openTutor('why')",'primary')}</div></details>`
 }
 function drawSolution(){const p=$('#solutionPanel');if(p&&active){p.innerHTML=solutionPanel(active);hydrate()}}
 function checkSolution(){
@@ -270,10 +457,6 @@ function checkSolution(){
  const p=$('#solutionPanel');p.style.scrollMarginTop='185px';p.scrollIntoView({behavior:'smooth'})
 }
 function hideSolution(){checkedNow.delete(active.id);drawSolution()}
-function showPart(i){
- const a=L[active.topics[0]].ans[i]
- $('#result'+i).innerHTML=`<div class="why"><strong>Solution and reasoning</strong>${para(a[2])}${btn('Ask the tutor about this part',`openTutor('why','${a[0]}')`,'link')}</div>`
-}
 
 const tutorModel='claude-opus-5-5'
 function tutorKey(){try{return localStorage.getItem('cs70-tutor-key')||''}catch{return ''}}
@@ -315,7 +498,14 @@ async function ask(text,kind,part){
  else{t.shown.push(localAnswer(text,kind,part));showChat()}
  $('#chat [name=prompt]')?.focus({preventScroll:true})
 }
-function myWork(q){return Object.entries(S.work[q.id]||{}).filter(([,v])=>v.trim()).map(([p,v])=>partname(p)+': '+v).join('\n')}
+function myWork(q){
+ const w=S.work[q.id]||{},out=[]
+ for(const r of partsOf(q)){
+ r.f.forEach((f,j)=>{const v=fieldValue(q,r.p,j,f);if(f.t==='integral'){if(v.f?.trim())out.push(`${partname(r.p)}, integral from ${v.lo||'?'} to ${v.hi||'?'} of ${v.f}`)}else if(v?.trim())out.push(`${partname(r.p)}, ${f.l}: ${v}`)})
+ if(w[r.p]?.trim())out.push(partname(r.p)+', reasoning: '+w[r.p])
+ }
+ return out.join('\n')
+}
 function localAnswer(x,kind,part){
  const q=active,s=x.toLowerCase()
  if(q){
@@ -323,22 +513,21 @@ function localAnswer(x,kind,part){
  const found=s.match(/(?:part|step)\s*\(?([a-h1-9])\b(?:[.)( ]+([iv]+))?|\(([a-h])\)/)
  if(found&&!part)part=(found[1]||found[3])+(found[2]?'.'+found[2]:'')
  const mock=autoResults(q),chosen=part&&mock.filter(r=>q.parts[r.i]===part||q.parts[r.i].startsWith(part+'.'))
- if(chosen?.length)return {text:chosen.map(r=>r.name+'. '+(kind==='hint'?r.hint:r.why)).join('\n\n')}
+ if(chosen?.length)return {text:chosen.map(r=>r.name+'. '+(kind==='hint'?r.hint||topicInfo(q.topics[0],q).rule:r.why)).join('\n\n')}
  if(part&&!kind)kind='why'
  const info=q.topics.map(n=>topicInfo(n,q))
  if(kind==='hint'){
- const steps=mock.length?mock.map(r=>r.name+'. '+r.hint):info.flatMap(t=>[t.title+'. '+t.rule,...(t.formula?['This is the rule to apply: '+t.formula]:[]),...t.more])
+ const steps=mock.some(r=>r.hint)?mock.map(r=>r.name+'. '+r.hint):info.flatMap(t=>[t.title+'. '+t.rule,...(t.formula?['This is the rule to apply: '+t.formula]:[]),...t.more])
  const i=hintStep[q.id]??0
  if(i>=steps.length){hintStep[q.id]=0;return {text:'You have seen every hint for this question. Select Check solution to read the full solution, or ask for another hint to start again.'}}
  hintStep[q.id]=i+1
  return {text:`Hint ${i+1} of ${steps.length}. ${steps[i]}`}
  }
  if(kind==='check'){
- const done=mock.filter(r=>r.target&&r.value)
- const verdict=done.map(r=>r.name+': '+(sameAnswer(r.value,r.target)?'Your answer is correct. ':'Your answer does not match. ')+r.why).join('\n\n')
+ const verdict=reviewWords(q)
  checkedNow.add(q.id);drawSolution()
- if(verdict)return {text:verdict+(mock.some(r=>!r.target)?'\n\nI cannot grade the proof parts by myself. Compare those parts with the solution on the page.':'')}
- return {text:(myWork(q)?'I cannot grade written work without Claude. ':'You have not written an answer for this question yet. ')+'I opened the official solution on the page and copied it below. Compare your work with it one step at a time. Connect Claude below if you want your reasoning graded.',imgs:officialPages(q)}
+ if(verdict)return {text:verdict}
+ return {text:(myWork(q)?'I cannot grade written work on this question without Claude. ':'You have not written an answer for this question yet. ')+'I opened the review on the page. You can copy a review request there and paste it into any chat, or connect Claude below.'}
  }
  if(kind==='why'||kind==='simple'){
  const body=kind==='simple'?info.map(t=>{const l=t.id&&L[t.id];return t.title+'. '+(l?l.p[0]+'\n'+l.p[1]+'\n\nHere is a small example. '+l.ex.slice(1).join(' '):t.rule)}).join('\n\n'):mock.length?mock.map(r=>r.name+'. '+r.why).join('\n\n'):'This question uses the following idea.\n\n'+info.map(t=>t.title+'. '+t.rule+(t.more[0]?' '+t.more[0]:'')).join('\n\n')+'\n\nThe official solution below applies it to this question.'
@@ -385,10 +574,11 @@ async function tutorContext(q){
  out.push({type:'text',text:'These are the related rules from the workbook.\n'+q.topics.map(lessonText).join('\n\n'),cache_control:{type:'ephemeral'}})
  return out
 }
-async function askClaude(text,name,t){
+async function askClaude(text,name,t,watch){
  const q=active,reply={text:''},control=new AbortController(),before=t.api.length
  tutorBusy=control;t.shown.push(reply);showChat()
- const paint=()=>{const b=$('#messages');if(!b||$('#chat').hidden||talkName()!==name)return;const down=b.scrollHeight-b.scrollTop-b.clientHeight<60;b.lastElementChild.outerHTML=bubble(reply);if(down)b.scrollTop=b.scrollHeight}
+ watch?.(reply)
+ const paint=()=>{watch?.(reply);const b=$('#messages');if(!b||$('#chat').hidden||talkName()!==name)return;const down=b.scrollHeight-b.scrollTop-b.clientHeight<60;b.lastElementChild.outerHTML=bubble(reply);if(down)b.scrollTop=b.scrollHeight}
  try{
  const work=q?myWork(q):''
  const words=q?`${work?'This is my written work so far:\n'+work:'I have not written any work yet.'}\n\n${text}`:text
@@ -416,6 +606,7 @@ async function askClaude(text,name,t){
  const why=e.name==='AbortError'?'You stopped this answer.':e.status===401?'Anthropic did not accept this API key. Remove the key below and enter it again.':e.status===429?'Your API account reached its rate limit. Wait a moment and try again.':e.status>=500?'Claude is busy at the moment. Try again in a minute.':e.status?'Claude returned an error: '+e.message:'The tutor could not reach Claude. Check your internet connection and try again.'
  reply.text+=(reply.text?'\n\n':'')+why
  }
+ watch?.(reply)
  tutorBusy=null
  if(!$('#chat').hidden)showChat()
 }
@@ -600,25 +791,29 @@ function grade(mark){
 function writePart(p,v){(S.work[active.id]??={})[p]=v;save()}
 function partname(p){return !p?'Your answer':/^\d+$/.test(p)?'Step '+p:'Part ('+p.split('.').join(')(')+')'}
 function markSaved(b){S.saved[active.id]=!S.saved[active.id];b.textContent=S.saved[active.id]?'★ Saved':'☆ Save';save()}
-function field(q,p,i){
- let t=L[topic],a=q.kind==='Mock final'?t.ans[i]:null,target=a?.[3],value=S.work[q.id]?.[p]||''
- let opts=target==='true'||target==='false'?{true:'True',false:'False'}:topic===2&&target?{f:'Finite',c:'Countably infinite',u:'Uncountably infinite'}:target==='>0.5'?{'<0.5':'< 0.5','=0.5':'= 0.5','>0.5':'> 0.5',unknown:'Not enough information'}:null
- let field=opts?`<select id="ans${i}" onchange="writePart('${p}',this.value);resetMark(${i})"><option value="">Choose an answer</option>${Object.entries(opts).map(([k,v])=>`<option value="${esc(k)}" ${k===value?'selected':''}>${esc(v)}</option>`).join('')}</select>`:`<textarea id="ans${i}" rows="3" oninput="writePart('${p}',this.value);resetMark(${i})" placeholder="${target?'Enter a number, fraction or decimal.':'Write your answer and reasoning here.'}">${esc(value)}</textarea>`
- return `<div class="card"><div class="row spread"><label for="ans${i}"><strong>${partname(p)}</strong></label>${target?btn('Check answer',`check(${i})`,'outline'):a?btn('Check solution',`showPart(${i})`,'outline'):btn('Check solution','checkSolution()','outline')}</div><div class="marg">${field}</div><div id="result${i}" aria-live="polite"></div>${a?`<details><summary>Help me start.</summary>${para(a[1])}</details><details><summary>Show the reasoning for this ${topic>18?'step':'part'}.</summary>${para(a[2])}</details>`:''}</div>`
+function fieldInput(q,p,i,f,j){
+ const k=p+'#'+j,w=S.work[q.id]||{},id=`f${i}-${j}`,on=(key,ev='oninput')=>`${ev}="writePart('${key}',this.value);resetMark(${i})"`
+ const line=(key,ident,hint,label='')=>`<input id="${ident}" class="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ${label?`aria-label="${esc(label)}"`:''} value="${esc(w[key]||'')}" placeholder="${hint}" ${on(key)} onkeydown="if(event.key==='Enter')check(${i})">`
+ if(f.t==='pick')return `<label for="${id}">${esc(f.l)}</label><select id="${id}" ${on(k,'onchange')}><option value="">Choose an answer</option>${f.o.map(o=>`<option value="${esc(o)}" ${w[k]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`
+ if(f.t==='proof')return `<label for="${id}">${esc(f.l)}</label><textarea id="${id}" rows="7" placeholder="Write your full proof here." ${on(k)}>${esc(w[k]||'')}</textarea>`
+ if(f.t==='integral')return `<label>${esc(f.l)}</label><div class="integral"><span>From</span>${line(k+'.lo',id,'lower limit','Lower limit')}<span>to</span>${line(k+'.hi',id+'h','upper limit or inf','Upper limit')}<span>of</span>${line(k+'.f',id+'f','function of x','Function inside the integral')}</div>`
+ return `<label for="${id}">${esc(f.l)}${f.v?' (use '+Object.keys(f.v).join(', ')+')':''}</label>${line(k,id,f.t==='pmf'?'value: probability, value: probability':f.v?'Type an expression.':'Type a number or an expression such as C(10,3)/2^5.')}`
+}
+function field(q,r,i){
+ const p=r.p,a=q.kind==='Mock final',f=r.f,value=S.work[q.id]?.[p]||'',proof=f.some(x=>x.t==='proof')
+ const own=`<textarea id="ans${i}" rows="3" aria-label="${partname(p)} reasoning" oninput="writePart('${p}',this.value);resetMark(${i})" placeholder="Write your answer and reasoning here.">${esc(value)}</textarea>`
+ return `<div class="card"><div class="row spread"><strong>${partname(p)}</strong>${btn('Check this part',f.length||r.why?`check(${i})`:'checkSolution()','outline')}</div><div class="marg fields">${f.map((x,j)=>fieldInput(q,p,i,x,j)).join('')}${!f.length?own:proof?'':`<details ${value?'open':''}><summary>Add your reasoning (optional).</summary>${own}</details>`}</div><div id="result${i}" aria-live="polite"></div>${r.hint?`<details><summary>Help me start.</summary>${para(r.hint)}</details>`:''}</div>`
 }
 function resetMark(i){$('#result'+i).textContent=''}
 function check(i){
- let v=$('#ans'+i).value,a=L[topic].ans[i]
- if(!v.trim()){$('#result'+i).innerHTML=tag('Enter an answer first.','bad');return}
- let ok=sameAnswer(v,a[3])
- $('#result'+i).innerHTML=tag(ok?'This answer is correct.':'This answer is not correct yet.',ok?'good':'bad')+(ok?'':para('Hint: '+a[1]))+`<div class="marg">${btn('Show the solution and why',`showPart(${i})`,'outline')}</div>`
- if(ok)$('#result'+i).insertAdjacentHTML('beforeend','<div class="why"><strong>Why is this correct?</strong>'+para(a[2])+'</div>'),$('#result'+i+' .marg').remove()
+ const r=partsOf(active)[i],g=gradePart(active,r)
+ $('#result'+i).innerHTML=g.s==='blank'?tag('Enter an answer first.','bad'):reviewHtml(active,r,false)+btn('Ask the tutor about this part',`openTutor('why','${r.p}')`,'link')
 }
 function question(){
  let q=active,t=L[topic],s=S.session,m=q.kind==='Mock final',i=s.pos,n=s.ids.length
  return `<div class="eyebrow">${esc(q.ref)} &nbsp; / &nbsp; ${i+1} of ${n}</div><h1>${esc(q.title)}</h1><div class="row spread">${tag(levels[q.level],'e'+q.level)}<div class="row">${btn(S.saved[q.id]?'★ Saved':'☆ Save','markSaved(this)','link')}${btn('Open lesson',`learn(${topic})`,'link')}</div></div><div class="sticky row spread"><div class="row">${btn('←','jump('+(i-1)+')','outline',i?'aria-label="Previous question"':'disabled')}<select aria-label="Question number" onchange="jump(+this.value)" style="max-width:135px">${s.ids.map((id,k)=>`<option ${i===k?'selected':''} value="${k}">${k+1} / ${n} ${s.marks[id]?'✓':''}</option>`).join('')}</select>${btn(i<n-1?'Next →':'Finish',`jump(${i+1})`,'outline')}</div><b id="clock"></b><div class="row acts">${btn('Help',`helpMe()`,'outline')}${btn('Check solution','checkSolution()','primary')}</div></div><div class="problem">${q.img.map(f=>img(f,q.ref+' · '+q.title)).join('')}</div><small>Select a page to enlarge it. Your answers are saved in this browser.</small>${paperControl()}
  <details id="help"><summary>Help and walkthrough</summary><h3>How do I start?</h3>${para(m?t.ans[0][1]:t.p[0])}${para(t.p[2])}<div class="formula">${esc(t.formula)}</div>${t.more.map(para).join('')}${refs(t)}${m?`<p class="small">These are workbook hints. Each part below has its own full explanation.</p>${t.ans.map(a=>`<details><summary>${partname(a[0])}</summary>${para(a[1])}${para(a[2])}</details>`).join('')}`:`<p>The official solution gives the steps for this specific question. Select Check solution when you want to see it.</p>`}</details>
- <h2>Your work</h2><p class="small">${m?'These walkthroughs were written for this workbook. Check your justification even when a short answer passes.':'Compare your work with the supplied course solution, including any justifications.'}</p>${q.parts.map((p,j)=>field(q,p,j)).join('')}
+ <h2>Your work</h2><p class="small">${m?'Select Check this part to see whether your answer is right and why. These walkthroughs were written for this workbook.':partsOf(q)[0].f.length?'Type your final answer for each part. You do not have to simplify it. Select Check this part to see whether it is right and why.':'Write your work here. Select Check solution to have it reviewed.'}</p>${partsOf(q).map((r,j)=>field(q,r,j)).join('')}
  <section id="solutionPanel">${solutionPanel(q)}</section><div class="card blue"><h3>How did you do?</h3><p>${q.pass?'The mock requires '+q.pass+' correct '+(q.pass===1?'answer':'answers')+' for this topic. Use the printed scoring instructions above.':'Check the full question before marking it complete.'}</p><div class="row marg">${btn('I need more practice',"grade('retry')",'outline')}${btn('I got it right →',"grade('ok')",'primary')}</div>${btn('Finish and review','finish()','link')}</div>`
 }
 function helpMe(){let h=$('#help');h.open=true;h.style.scrollMarginTop='185px';h.scrollIntoView({behavior:'smooth'})}
