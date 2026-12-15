@@ -1,0 +1,245 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>CS 70 · Final prep</title><style>:root{font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#152642;--muted:#596b84;--blue:#195bd8;--pale:#edf4ff;--line:#dde5f0;--nav:288px;--bar:70px}*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}[hidden]{display:none!important}button,select,input,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:0;background:none;border-radius:8px;font-weight:590;padding:9px 13px;font-size:.91rem}button:hover{background:#eff4fb;color:var(--blue)}button:disabled{opacity:.46;cursor:default}.primary,.primary:hover{background:var(--blue);color:white;padding:11px 17px}.primary:hover{filter:brightness(.92)}.outline,input,textarea,select{border:1px solid #cdd8e7;border-radius:8px;background:white;padding:10px 13px}.link{color:var(--blue);padding:5px 7px}a{color:var(--blue)}input:focus,textarea:focus,button:focus-visible{outline:3px solid #7cafff;outline-offset:1px}input[type=checkbox]{accent-color:var(--blue);width:17px;height:17px;flex:none}#lock{max-width:528px;margin:13vh auto;padding:34px}#lock small{margin-left:12px}#lock form,#chat form{display:flex;gap:8px;margin-top:20px}form input{flex:1;min-width:0}.logo{background:#ffcd42;display:inline-grid;place-items:center;color:#182946;width:37px;height:37px;border-radius:10px;font-size:1.18rem;font-weight:850;letter-spacing:-.05em}header{position:fixed;inset:0 0 auto;display:flex;align-items:center;border-bottom:1px solid var(--line);height:var(--bar);z-index:4;background:white;padding:0 24px;gap:12px}.brand{display:flex;align-items:center;gap:12px;font-size:1.12rem;letter-spacing:-.04em;white-space:nowrap;width:calc(var(--nav) - 35px);font-weight:720}nav{display:flex;align-self:stretch;overflow:auto;scrollbar-width:none}nav button{color:var(--muted);white-space:nowrap;border-radius:0;border-bottom:3px solid transparent;padding:3px 15px 0}nav button.on{border-color:var(--blue);color:var(--blue)}header>.outline{margin-left:auto;color:var(--blue);white-space:nowrap}aside{position:fixed;left:0;top:var(--bar);bottom:0;overflow:auto;border-right:1px solid var(--line);width:var(--nav);padding:20px 13px 50px;background:#f8fafc;z-index:3}aside input{width:100%;font-size:.91rem}aside button{display:flex;width:100%;gap:10px;align-items:baseline;text-align:left;font-weight:490;line-height:1.34;padding:9px;font-size:.89rem}aside button span:first-child{font-size:.75rem;min-width:17px;color:#697b94;font-variant-numeric:tabular-nums}aside button.on,.on:not(nav button){background:#e3edff;color:#124ebf;font-weight:650}aside label,.eyebrow{display:block;color:#61738f;font-weight:700;font-size:.71rem;letter-spacing:.1em;text-transform:uppercase;margin:23px 8px 8px}.eyebrow{margin:0 0 8px;color:#3265bf}main{padding:calc(var(--bar) + 40px) 42px 120px;max-width:934px;margin-left:calc(var(--nav) + max(0px,(100vw - var(--nav) - 934px)/2))}h1{font-size:clamp(2rem,3vw,2.6rem);line-height:1.17;letter-spacing:-.042em;margin:10px 0 14px;text-wrap:balance}h2{font-size:1.38rem;letter-spacing:-.023em;margin:28px 0 12px;line-height:1.35}h3{font-size:1.08rem;line-height:1.5;margin:10px 0}p,.text{color:#334661;line-height:1.69;white-space:pre-line;overflow-wrap:anywhere;font-size:1.045rem}p+p{margin-top:14px}small,.small,figcaption{color:var(--muted);font-size:.862rem;line-height:1.55}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}.refs{margin:12px -6px}.refs button{font-size:.85rem}.rail{border-bottom:1px solid var(--line);margin:20px 0;display:flex;gap:8px}.rail button{border-radius:0;padding:12px 14px;border-bottom:3px solid transparent}.rail .active{border-color:var(--blue);color:var(--blue)}.card,details,figure,.formula{border:1px solid var(--line);border-radius:13px;padding:20px 22px;margin:18px 0}.card>:first-child{margin-top:0}.formula{background:#f1f6ff;border-color:#d9e6ff;font:1.25rem/1.55 Georgia,serif;color:#194184;text-align:center;overflow-wrap:anywhere}.blue{background:#f3f7ff}.tag{font-size:.77rem;background:#ecf2fb;color:#35527c;padding:5px 10px;border-radius:24px;font-weight:620}.e1,.good{background:#e3f6ef;color:#126850}.e2{background:#fff2cd;color:#885609}.e3,.bad{background:#ffebea;color:#a03632}.tick{margin-left:auto;color:#008163}figure{padding:14px 18px}figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;cursor:zoom-in;margin:8px auto}figcaption{padding:7px 0}.viz{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-evenly;margin:18px auto}.viz table{border-collapse:collapse;text-align:center}.viz td,.viz th{font-size:.91rem;padding:8px 12px;border-bottom:1px solid var(--line)}.viz mark,.viz td.mark{background:#ffedaa}.viz div{background:#eef4fd;border-radius:8px;padding:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}.grid label,.check{padding:11px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;gap:9px;font-size:.92rem;cursor:pointer}.grid label:has(:checked),.check:has(:checked){border-color:#88adee;background:#f0f6ff}.grid label small{margin-left:auto}details{padding:14px 17px}summary{font-weight:630;line-height:1.48}summary+p,summary+div{margin-top:14px}.problem{border:1px solid var(--line);padding:14px;border-radius:10px;margin:14px 0}.problem img,dialog img{display:block;width:100%;height:auto;cursor:zoom-in}.problem img+img{margin-top:13px}.sticky{position:sticky;top:var(--bar);z-index:1;background:white;padding:10px 0;border-bottom:1px solid var(--line)}textarea{width:100%;resize:vertical;min-height:92px;margin:8px 0}select{max-width:100%}.marg{margin:18px 0}.list{display:flex;gap:10px;align-items:center;text-align:left;border-bottom:1px solid var(--line);width:100%;padding:15px 8px;line-height:1.5}.list small{display:block}.list>.tag{margin-left:auto;white-space:nowrap}.right{margin-left:auto}progress{accent-color:var(--blue);width:100%;height:8px}dialog{width:min(1080px,96vw);padding:14px;max-height:94vh;border:0;border-radius:14px}dialog::backdrop{background:#15294699}dialog img{cursor:zoom-out}dialog .row{position:sticky;top:0;background:white}dialog img.wide{width:1400px}#chat{position:fixed;right:15px;bottom:18px;width:min(365px,94vw);background:white;box-shadow:0 10px 56px #15284833;border:1px solid var(--line);border-radius:14px;padding:16px;z-index:6;max-height:84vh;overflow:auto}#chat p{font-size:.91rem;margin:10px 0;padding:11px;border-radius:10px;background:#f3f6fc}#chat p.ask{background:#e0ecff;margin-left:18px}#messages{overflow:auto;max-height:41vh}#chat button{font-size:.84rem}#menu{display:none}.warn{color:#943923}
+@media(min-width:1400px){body.talk main{margin-left:var(--nav);max-width:calc(100vw - var(--nav) - 390px)}}@media(max-width:1110px){:root{--nav:250px}.brand{width:auto}nav button{padding:3px 9px 0}main{padding-inline:28px}header{padding:0 15px}}@media(max-width:960px){:root{--nav:0px;--bar:104px}header{flex-wrap:wrap;gap:0 8px;padding:6px 14px 0}nav{order:5;width:100%;height:46px}#menu{display:block}aside{display:none;width:300px;box-shadow:0px 28px 70px #16284244}aside.open{display:block}main{padding-top:calc(var(--bar) + 25px)}.brand{gap:7px}}@media(max-width:640px){.grid{grid-template-columns:1fr}.card,details,figure{padding:13px}.problem{padding:4px}main{padding-inline:16px}.rail button{padding:10px 5px;font-size:.87rem}.rail{gap:12px}button{padding:9px}.sticky{font-size:.79rem}.brand{font-size:1rem}.logo{width:32px;height:32px}p{font-size:1rem}.viz td,.viz th{padding:5px}.row{gap:6px}.list{flex-wrap:wrap}.refs{margin-inline:0}#lock form{flex-wrap:wrap}#lock input{flex-basis:100%}}
+</style></head><body><section id="lock"><div class="logo">70</div><small>CS 70 &nbsp; / &nbsp; FALL 2026</small><h1>Final exam prep</h1><p id="notice">Open your private link to read the workbook. You can also paste the complete link below. Your browser unlocks the course files on this device.</p><form id="unlock"><input aria-label="Private link" type="password" required placeholder="Paste your private link here." autocomplete="off"><button class="primary">Open workbook</button></form></section><div id="app" hidden><header></header><aside></aside><main></main><section id="chat" hidden></section><dialog></dialog></div><script>let offline;/*OFFLINE*/
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(label,action,cl='',attrs='')=>`<button class="${cl}" onclick="${action}" ${attrs}>${label}</button>`,para=x=>`<p>${esc(x)}</p>`,tag=(x,c='')=>`<span class="tag ${c}">${x}</span>`,el=$('main')
+let data,key,bank,L,byId,S,mode='Learn',topic=1,step=0,slide=0,example=1,selected=[],kinds=[],limit=5,active=null,cache=new Map(),urls={},revealed=new Set(),chatHistory={},navs=['Learn','Practice quiz','Discussion','Mock final','Review'],levels=['','Easy','Medium','Hard'],full=false
+async function decrypt(name){
+ let r=await fetch(name)
+ if(!r.ok)throw Error('Missing file '+name)
+ let a=new Uint8Array(await r.arrayBuffer())
+ return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},key,a.slice(12)))
+}
+async function asset(file){
+ if(urls[file])return urls[file]
+ let bytes
+ if(offline)bytes=Uint8Array.from(atob(offline.assets[file]),v=>v.charCodeAt(0))
+ else{
+ let [n,start,len]=data.map[file]
+ if(!cache.has(n))cache.set(n,decrypt('c'+n+'.bin').catch(e=>{cache.delete(n);throw e}))
+ bytes=(await cache.get(n)).slice(start,start+len)
+ if(cache.size>10)cache.delete(cache.keys().next().value)
+ }
+ return urls[file]=URL.createObjectURL(new Blob([bytes],{type:file.endsWith('pdf')?'application/pdf':'image/webp'}))
+}
+function img(f,a){return `<img data-file="${f}" tabindex="0" role="button" onclick="zoom(this)" onkeydown="if(event.key==='Enter')zoom(this)" alt="${esc(a)}">`}
+async function hydrate(){
+ for(let i of all('[data-file]:not([src])')){
+ if(i.closest('details:not([open])'))continue
+ asset(i.dataset.file).then(u=>i.src=u).catch(()=>i.alt='The image did not load. Click here to retry.')
+ }
+}
+function zoom(i){
+ if(!i.src)return hydrate()
+ let d=$('dialog')
+ d.innerHTML=`<div class="row spread">${btn('Change size',"$('dialog img').classList.toggle('wide')",'outline')}${btn('Close ×',"$('dialog').close()", 'outline')}</div><img src="${i.src}" alt="${esc(i.alt)}" onclick="$('dialog').close()">`
+ d.showModal();d.scrollTop=0
+}
+async function pdf(name,p=1){
+ let win=window.open('about:blank','_blank')
+ try{let u=await asset(name+'.pdf');if(win)win.location.replace(u+'#page='+p);else location.href=u+'#page='+p}
+ catch{win?.close();alert('The file did not load. Please try again.')}
+}
+function save(){try{localStorage.setItem('cs70fa26-v1',JSON.stringify(S))}catch{$('#notice').textContent='This browser cannot save progress.'}}
+async function boot(h){
+ try{
+ if(offline)data=offline.data
+ else{
+ let x=h.trim().split('#').pop()
+ if(!/^[0-9a-f]{64}$/i.test(x))throw Error()
+ $('#notice').textContent='Your browser is opening the encrypted workbook.'
+ key=await crypto.subtle.importKey('raw',Uint8Array.from(x.match(/../g),v=>parseInt(v,16)),'AES-GCM',false,['decrypt'])
+ data=JSON.parse(new TextDecoder().decode(await decrypt('study.bin')))
+ if(location.hash!=='#'+x)history.replaceState(null,'','#'+x)
+ }
+ }catch{$('#notice').textContent='The workbook could not open. Check that the link includes everything after the # and that you are online.';return}
+ bank=data.bank;L=[null,...data.lessons];byId=Object.fromEntries(bank.map(q=>[q.id,q]))
+ try{S=JSON.parse(localStorage.getItem('cs70fa26-v1'))}catch{}
+ S=S||{grades:{},saved:{},work:{},learned:{},topic:1}
+ topic=S.topic;selected=L.slice(1).map(x=>x.id);$('#unlock').reset();$('#lock').hidden=true;$('#app').hidden=false
+ if(S.session)mode='Review'
+ render()
+}
+$('#unlock').onsubmit=e=>{e.preventDefault();boot($('#unlock input').value)}
+function refs(t){
+ return `<div class="row refs">${t.refs.map(r=>{let [n,p]=r.split('.'),f=n==='d7'?n:'n'+n;return btn((n==='d7'?'Discussion 7':'Note '+n)+' · p. '+p+' ↗',"pdf('"+f+"',"+p+")",'link')}).join('')}</div>`
+}
+function go(m){
+ mode=m;active=null;step=slide=0;example=1;selected=L.slice(1).map(x=>x.id);kinds=m==='Discussion'?['Discussion']:['Mock final','Quiz'];limit=5;render()
+}
+function learn(n,s=0){topic=n;S.topic=n;save();go('Learn');if(s)stage(s)}
+function stage(n){step=n;render()}
+function render(top=true){
+ $('header').innerHTML=btn('☰',"$('aside').classList.toggle('open')",'','id="menu" aria-label="Show topics"')+`<div class="brand"><span class="logo">70</span>CS 70 Final Prep</div><nav>${navs.map(m=>btn(m,"go('"+m+"')",mode===m?'on':'')).join('')}</nav>`+btn('Ask for help','toggleChat()','outline')
+ $('aside').classList.remove('open')
+ let scroll=$('aside').scrollTop
+ let side=`<input type="search" placeholder="Search topics" aria-label="Search topics" oninput="filterSide(this.value)">`
+ if(S.session)side+=btn('Resume practice →','resume()','link')
+ if(active){
+ side+='<label>Current set</label>'+S.session.ids.map((id,i)=>sideBtn(byId[id].title,i+1,`jump(${i})`,active.id===id,S.grades[id]==='ok')).join('')
+ side+=btn('Return to lesson',`learn(${topic})`,'link')
+ }else{
+ let groups={1:'Discrete mathematics',5:'Probability',9:'Random variables',14:'Bounds and distributions',17:'Markov chains',19:'Synthesis'}
+ L.slice(1).forEach(t=>{if(groups[t.id])side+='<label>'+groups[t.id]+'</label>';side+=sideBtn(t.title,t.id,`learn(${t.id})`,topic===t.id&&mode==='Learn',S.learned[t.id])})
+ }
+ $('aside').innerHTML=side;$('aside').scrollTop=scroll
+ el.innerHTML=active?question():mode==='Learn'?lesson():mode==='Review'?review():mode==='Mock final'?mock():mixer()
+ if(active&&S.session.pos===0)$('aside').scrollTop=0
+ if(!active&&['Practice quiz','Discussion'].includes(mode))refreshPool()
+ if(top)window.scrollTo(0,0)
+ if(!$('#chat').hidden)showChat()
+ hydrate();clock()
+}
+function sideBtn(t,i,fn,on,done){return btn(`<span>${String(i).padStart(2,'0')}</span><span>${esc(t)}</span>${done?'<b class="tick">✓</b>':''}`,fn,on?'on':'','data-item')}
+function filterSide(v){for(let b of all('[data-item]'))b.hidden=!b.innerText.toLowerCase().includes(v.toLowerCase())&&!b.textContent.toLowerCase().includes(v.toLowerCase())}
+function visual(t){
+ let f=t.slides[slide],a=t.slides.length
+ if(f){
+ let [i,j]=f.slice(1,-5).split('_')
+ return `<div class="row spread"><strong>Lecture ${i} · Slide ${j}</strong><div class="row">${btn('←','move(-1)','outline','aria-label="Previous slide"')}<small>${slide+1} / ${a}</small>${btn('→','move(1)','outline','aria-label="Next slide"')}</div></div>${img(f,t.title+' · Lecture '+i+', slide '+j)}<figcaption>${slide?data.notes[f]||t.cap:t.cap}</figcaption>`
+ }
+ let rows=topic===1?[['Job','1st','2nd','3rd'],['Approximation','Anita','Bridget','Christine'],['Basis','Bridget','Anita','Christine'],['Control','Anita','Bridget','Christine']]:topic===2?[['Row','Digit 1','Digit 2','Digit 3','…'],['1','7','3','2','…'],['2','4','1','4','…'],['3','0','6','8','…'],['New','1','2','1','…']]:topic===3?[['H predicts','D actually does'],['It halts.','It loops.'],['It loops.','It halts.']]:[['Input','1','2','3','4','5'],['P(x)','3','0','6','0','3'],['Received','2','0','6','0','3']]
+ let table=r=>'<table>'+r.map((row,i)=>'<tr>'+row.map((c,j)=>`<td class="${i&&j&&(topic===1?j===1:topic===2?i===j:i===2&&j===1)?'mark':''}">${c}</td>`).join('')+'</tr>').join('')+'</table>'
+ return `<div class="viz">${table(rows)}${topic===1?table([['Candidate','1st','2nd','3rd'],['Anita','Basis','Approximation','Control'],['Bridget','Approximation','Basis','Control'],['Christine','Approximation','Basis','Control']]):''}</div><figcaption>${t.cap} ${['','The preferences come from Note 11, page 1.','This shows the diagonal construction in Discussion 7.','The two cases follow Note 13.'][topic]||'The example comes from Note 9, page 6.'}</figcaption>`
+}
+function move(dir){slide=(slide+dir+L[topic].slides.length)%L[topic].slides.length;$('figure').innerHTML=visual(L[topic]);hydrate()}
+function lesson(){
+ let t=L[topic],a=topic>18
+ let top=`<div class="eyebrow">Fall 2026 &nbsp; / &nbsp; ${a?'Synthesis '+(topic-18)+' of 4':'Topic '+topic+' of 18'}</div><h1>${esc(t.title)}</h1><div class="rail">${['1. Learn','2. Walkthrough','3. Practice'].map((k,i)=>btn(k,`stage(${i})`,i===step?'active':'')).join('')}</div>`
+ if(step===0)return top+`<h2>${t.h}</h2>${para(t.p[0])}${para(t.p[1])}<figure>${visual(t)}</figure>${para(t.p[2])}<div class="formula">${esc(t.formula)}</div><h2>${t.h2}</h2>${t.more.map(para).join('')}<h3 class="marg">Where can I read the original explanation?</h3>${refs(t)}<div class="row spread marg">${btn(S.learned[topic]?'✓ Lesson reviewed':'Mark as reviewed',`S.learned[topic]=!S.learned[topic];save();render(false)`,'outline')}${btn('Work through an example →','stage(1)','primary')}</div>`
+ if(step===1)return top+`<h2>How do I work through the example?</h2><small>${t.ex[0]}</small>${t.ex.slice(1,example+1).map((v,i)=>`<div class="card">${tag('Step '+(i+1))}<h3>${['Identify what is given.','Apply the definition.','Check the result.'][i]}</h3>${para(v)}</div>`).join('')}${example<3?btn('Show step '+(example+1),'example++;render(false)','primary'):btn('Start practice →','stage(2)','primary')} ${example>1?btn('Start over','example=1;render(false)','link'):''}${refs(t)}<details><summary>Review the rule used in this example.</summary>${para(t.formula)}${para(t.more[0])}</details>`
+ let qs=ordered(bank.filter(b=>b.topics.includes(topic))),path=[]
+ for(let level of [1,2,3]){let b=qs.find(b=>b.level===level&&!S.grades[b.id])||qs.find(b=>b.level===level);if(b&&!path.some(p=>p.match===b.id))path.push(b)}
+ return top+`<h2>Practice in order of difficulty</h2><p>${path.length===3?'Start with an easier exercise, continue to the mock final and finish with a harder problem.':'These are the available original questions for this topic. Each question stays together with its subparts.'} The difficulty labels are study suggestions.</p><div class="card">${path.map(listItem).join('')}<div class="marg">${btn('Start this set →',`start('${path.map(b=>b.id).join(',')}','Learn')`,'primary')}</div></div><h2>All matching questions</h2>${qs.map(listItem).join('')}<div class="row spread marg">${btn('Mix topics',"go('Practice quiz')",'outline')}${topic<22?btn('Next topic →','learn('+(topic+1)+')','primary'):''}</div>`
+}
+function ordered(qs){return qs.sort((a,b)=>['Mock final','Quiz','Discussion','Homework'].indexOf(a.kind)-['Mock final','Quiz','Discussion','Homework'].indexOf(b.kind)||a.topics[0]-b.topics[0])}
+function listItem(q){return btn(`<span>${esc(q.title)}<small>${esc(q.ref)} ${S.grades[q.id]==='ok'?' · ✓ Completed':S.grades[q.id]?' · Needs review':''}</small></span>${tag(levels[q.level],'e'+q.level)}`,`start('${q.id}',mode)`,'list')}
+function mock(){
+ let qs=ordered(bank.filter(q=>q.kind==='Mock final'))
+ return `<div class="eyebrow">Fall 2026 &nbsp; / &nbsp; Original PDF</div><h1>Mock final</h1><p>The mock asks you to choose the topics you still need and leave time for four synthesis questions. You can open the whole paper in its original order or select topics in Practice quiz.</p><div class="card"><div class="row spread">${btn('Begin mock final →',`start('${qs.map(q=>q.id).join(',')}','Mock final')`,'primary')}${btn('Open original PDF ↗',"pdf('mock')",'outline')}</div>${timing()}</div><p class="small">The folder contains a blank mock final. The walkthroughs are independent solutions written for this workbook. The quiz, homework and discussion solutions come from the supplied PDFs.</p>${qs.map((q,i)=>(i===18?'<h2>Synthesis questions</h2>':'')+listItem(q)).join('')}`
+}
+function timing(){return `<div class="row marg"><label for="minutes">Optional timer in minutes</label><input id="minutes" type="number" min="0" max="480" value="0" style="width:94px"></div><small>Leave this at zero to work without a timer. Your work stays available when time ends.</small>`}
+function mixer(){
+ let disc=mode==='Discussion'
+ return `<div class="eyebrow">Question bank &nbsp; / &nbsp; ${disc?'Discussion 7–13':'Fall 2026'}</div><h1>${disc?'Discussion practice':'Practice quiz'}</h1><p>${disc?'Select one or more topics to practice complete discussion problems with the course solutions.':'Select one or more topics. Each set uses complete questions from your selected sources. The first choices are the mock final and quizzes.'}</p>${disc?'':`<h2>Which sources should I use?</h2><div class="row">${['Mock final','Quiz','Homework','Discussion'].map(k=>`<label class="check"><input type="checkbox" name="source" value="${k}" ${kinds.includes(k)?'checked':''} onchange="refreshPool()">${k}</label>`).join('')}</div>`}<div class="row spread marg"><h3>Choose topics</h3><div>${btn('Select all','markAll(true)','link')}${btn('Clear','markAll(false)','link')}</div></div><div class="grid">${L.slice(1).map(t=>`<label><input type="checkbox" name="topic" value="${t.id}" checked onchange="refreshPool()">${esc(t.title)}<small id="count${t.id}"></small></label>`).join('')}</div><div class="card"><div class="row spread"><label>Questions &nbsp; <input id="limit" type="number" style="width:84px" min="1" value="${limit}" oninput="refreshPool()"></label><select id="difficulty" onchange="refreshPool()"><option value="0">Easy → Medium → Hard</option>${[1,2,3].map(n=>`<option value="${n}">${levels[n]} only</option>`).join('')}</select></div>${timing()}<div id="pool"></div></div><details><summary>Browse individual questions.</summary><div id="matches"></div></details>`
+}
+function markAll(y){all('[name=topic]').forEach(b=>b.checked=y);refreshPool()}
+let pool=[];const distinct=a=>a.filter(q=>!q.match||q.kind==='Mock final'||!a.some(b=>b.id===q.match))
+function refreshPool(){
+ kinds=mode==='Discussion'?['Discussion']:all('[name=source]:checked').map(b=>b.value)
+ let lv=+$('#difficulty').value,qs=bank.filter(b=>kinds.includes(b.kind)&&(!lv||b.level===lv))
+ all('[name=topic]').forEach(b=>{let n=qs.filter(q=>q.topics.includes(+b.value)).length;b.disabled=!n;$('#count'+b.value).textContent=n})
+ selected=all('[name=topic]:checked:not(:disabled)').map(b=>+b.value)
+ pool=ordered(qs.filter(b=>b.topics.some(n=>selected.includes(n))))
+ limit=Math.min(Math.floor(+$('#limit').value),distinct(pool).length)
+ $('#pool').innerHTML=`<div class="row spread marg"><small>${pool.length} questions match. This set will contain ${Math.max(0,limit)}.</small>${btn('Generate set →','generate()','primary',limit<1?'disabled':'')}</div>`
+ $('#matches').innerHTML=pool.map(listItem).join('')
+}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function generate(){
+ let left=shuffle(selected),out=[],a=ordered(shuffle(distinct(pool))).sort((a,b)=>Number(!!S.grades[a.id])-Number(!!S.grades[b.id]))
+ while(out.length<limit&&a.length){
+ let options=a.filter(q=>q.topics.some(i=>left.includes(i)))
+ if(!options.length){left=shuffle(selected);continue}
+ let mix=shuffle([...new Set(options.map(q=>q.kind))])
+ let source=mix.includes('Mock final')&&!out.some(q=>q.kind==='Mock final')?'Mock final':mix.includes('Quiz')&&!out.some(q=>q.kind==='Quiz')?'Quiz':mix.sort((x,y)=>out.filter(q=>q.kind===x).length-out.filter(q=>q.kind===y).length)[0]
+ let q=options.find(v=>v.kind===source&&v.topics[0]===left[0]&&!S.grades[v.id])||options.find(v=>v.kind===source&&!S.grades[v.id])||options.find(v=>v.kind===source)
+ out.push(q);a.splice(a.indexOf(q),1);left=left.filter(i=>!q.topics.includes(i))
+ }
+ start(out.sort((a,b)=>a.level-b.level).map(q=>q.id).join(','),mode)
+}
+function start(ids,m){
+ if(S.session && S.session.ids.length>1 && S.session.ids.join(',')!==ids && !confirm('Start a new set? Your written answers and marks will be kept. This will replace the current question list.'))return
+ let minutes=Math.min(480,Math.max(0,+$('#minutes')?.value||0))
+ S.session={ids:ids.split(','),pos:0,mode:m,end:minutes?Date.now()+minutes*60000:0,marks:{}}
+ jump(0)
+}
+function jump(i){
+ let s=S.session;if(i===s.ids.length){finish();return}
+ s.pos=i;mode=s.mode;active=byId[s.ids[i]];topic=active.topics[0];revealed.clear();save();render()
+}
+function resume(){jump(S.session.pos)}
+function clock(){
+ let d=$('#clock');if(!d||!S.session?.end)return
+ let secs=Math.max(0,Math.ceil((S.session.end-Date.now())/1000))
+ d.textContent=secs?Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0'):'Time is up.'
+}
+setInterval(clock,1000)
+function finish(){S.last=S.session;delete S.session;save();go('Review')}
+function grade(mark){
+ S.grades[active.id]=mark;S.session.marks[active.id]=mark;save()
+ if(S.session.ids.length===1)finish()
+ else if(S.session.pos<S.session.ids.length-1)jump(S.session.pos+1)
+ else{let i=S.session.ids.findIndex(id=>!S.session.marks[id]);if(i<0)finish();else jump(i)}
+}
+function writePart(p,v){(S.work[active.id]??={})[p]=v;save()}
+function partname(p){return !p?'Your answer':/^\d+$/.test(p)?'Step '+p:'Part ('+p.split('.').join(')(')+')'}
+function markSaved(b){S.saved[active.id]=!S.saved[active.id];b.textContent=S.saved[active.id]?'★ Saved':'☆ Save';save()}
+function field(q,p,i){
+ let t=L[topic],a=q.kind==='Mock final'?t.ans[i]:null,target=a?.[3],value=S.work[q.id]?.[p]||''
+ let opts=target==='true'||target==='false'?{true:'True',false:'False'}:topic===2&&target?{f:'Finite',c:'Countably infinite',u:'Uncountably infinite'}:target==='>0.5'?{'<0.5':'< 0.5','=0.5':'= 0.5','>0.5':'> 0.5',unknown:'Not enough information'}:null
+ let field=opts?`<select id="ans${i}" onchange="writePart('${p}',this.value);resetMark(${i})"><option value="">Choose an answer</option>${Object.entries(opts).map(([k,v])=>`<option value="${esc(k)}" ${k===value?'selected':''}>${esc(v)}</option>`).join('')}</select>`:`<textarea id="ans${i}" rows="3" oninput="writePart('${p}',this.value);resetMark(${i})" placeholder="${target?'Enter a number, fraction or decimal.':'Write your answer and reasoning here.'}">${esc(value)}</textarea>`
+ return `<div class="card"><div class="row spread"><label for="ans${i}"><strong>${partname(p)}</strong></label>${target?btn('Check answer',`check(${i})`,'outline'):tag('Self-check')}</div><div class="marg">${field}</div><div id="result${i}" aria-live="polite"></div>${a?`<details><summary>Help me start.</summary>${para(a[1])}</details><details><summary>Show the reasoning for this ${topic>18?'step':'part'}.</summary>${para(a[2])}</details>`:''}</div>`
+}
+function resetMark(i){$('#result'+i).textContent=''}
+function check(i){
+ let val=$('#ans'+i).value.trim().replaceAll('−','-').replaceAll(' ','').replaceAll(',',''),correct=L[topic].ans[i][3]
+ let frac=s=>{if(!/^-?(?:\d+\.?\d*|\.\d+)(?:\/\d+)?$/.test(s))return NaN;let [n,d=1]=s.split('/');return Number(n)/Number(d)}
+ let ok=val===correct||Math.abs(frac(val)-frac(correct))<.000001
+ $('#result'+i).innerHTML=tag(!val?'Enter an answer first.':ok?'This value is correct.':'Check this answer again.',ok?'good':'bad')+(!ok&&val?para(L[topic].ans[i][1]):'')
+}
+function related(q){
+ if(!q.match||q.kind!=='Mock final')return ''
+ let other=byId[q.match]
+ return '<h3>Compare with the course solution.</h3><p class="small">This problem also appears in '+other.ref+'. The formatting may differ.</p>'+solution(other)
+}
+function question(){
+ let q=active,t=L[topic],s=S.session,m=q.kind==='Mock final',i=s.pos,n=s.ids.length
+ return `<div class="eyebrow">${esc(q.ref)} &nbsp; / &nbsp; ${i+1} of ${n}</div><h1>${esc(q.title)}</h1><div class="row spread">${tag(levels[q.level],'e'+q.level)}<div class="row">${btn(S.saved[q.id]?'★ Saved':'☆ Save','markSaved(this)','link')}${btn('Open lesson',`learn(${topic})`,'link')}</div></div><div class="sticky row spread"><div class="row">${btn('←','jump('+(i-1)+')','outline',i?'aria-label="Previous question"':'disabled')}<select aria-label="Question number" onchange="jump(+this.value)" style="max-width:135px">${s.ids.map((id,k)=>`<option ${i===k?'selected':''} value="${k}">${k+1} / ${n} ${s.marks[id]?'✓':''}</option>`).join('')}</select>${btn(i<n-1?'Next →':'Finish',`jump(${i+1})`,'outline')}</div><b id="clock"></b>${btn('Help',`helpMe()`,'primary')}</div><div class="problem">${q.img.map(f=>img(f,q.ref+' · '+q.title)).join('')}</div><small>Select a page to enlarge it. Your answers are saved in this browser.</small>
+ <details id="help"><summary>Help and walkthrough</summary><h3>How do I start?</h3>${para(m?t.ans[0][1]:t.p[0])}${para(t.p[2])}<div class="formula">${esc(t.formula)}</div>${t.more.map(para).join('')}${refs(t)}${m?`<p class="small">These are workbook hints. Each part below has its own full explanation.</p>${t.ans.map(a=>`<details><summary>${partname(a[0])}</summary>${para(a[1])}${para(a[2])}</details>`).join('')}`:`<p>The original solution below gives the steps for this specific question. You can reveal one page at a time.</p>${solution(q)}`}</details>
+ <h2>Your work</h2><p class="small">${m?'These walkthroughs were written for this workbook. Check your justification even when a short answer passes.':'Compare your work with the supplied course solution, including any justifications.'}</p>${q.parts.map((p,j)=>field(q,p,j)).join('')}
+ ${m?`<details><summary>Review the entire worked solution.</summary>${t.ans.map(a=>`<h3>${partname(a[0])}</h3>${para(a[2])}`).join('')}</details>`:solution(q)}
+ ${related(q)}<div class="card blue"><h3>How did you do?</h3><p>${q.pass?'The mock requires '+q.pass+' correct '+(q.pass===1?'answer':'answers')+' for this topic. Use the printed scoring instructions above.':'Check the full question before marking it complete.'}</p><div class="row marg">${btn('I need more practice',"grade('retry')",'outline')}${btn('I got it right →',"grade('ok')",'primary')}</div>${btn('Finish and review','finish()','link')}</div>`
+}
+function solution(q){
+ return `<details ontoggle="hydrate()"><summary>Show the course solution.</summary><div class="problem">${q.sol.map((f,i)=>i?`<details ontoggle="hydrate()"><summary>Continue to page ${i+1} of the solution.</summary>${img(f,q.ref+' solution')}</details>`:img(f,q.ref+' solution')).join('')}</div></details>`
+}
+function helpMe(){let h=$('#help');h.open=true;h.style.scrollMarginTop='185px';h.scrollIntoView({behavior:'smooth'})}
+function review(){
+ let s=S.session||S.last,a=bank.filter(q=>S.grades[q.id]==='retry'),b=bank.filter(q=>S.saved[q.id]),done=Object.values(S.grades).filter(g=>g==='ok').length
+ return `<div class="eyebrow">Saved on this device</div><h1>Review</h1>${s?`<div class="card blue"><h3>${S.session?'Practice in progress':'Most recent set'}</h3><p>You marked ${Object.values(s.marks).filter(x=>x==='ok').length} of ${s.ids.length} complete, marked ${Object.values(s.marks).filter(x=>x==='retry').length} for review and left ${s.ids.length-Object.keys(s.marks).length} ungraded.</p><div class="marg">${S.session?btn('Resume practice','resume()','primary'):btn('Repeat this set',`start('${s.ids.join(',')}','Review')`,'outline')}</div><details><summary>View this set.</summary>${s.ids.map(id=>listItem(byId[id])).join('')}</details></div>`:''}<h2>Progress across all sets</h2><p>You have marked ${done} of ${bank.length} questions complete. You have reviewed ${Object.values(S.learned).filter(Boolean).length} of 22 lessons.</p><progress max="${bank.length}" value="${done}"></progress><h2>Needs review</h2>${a.length?btn('Retry these questions',`start('${a.map(q=>q.id).join(',')}','Review')`,'outline')+a.map(listItem).join(''):para('Questions you mark for more practice will appear here.')}<h2>Saved questions</h2>${b.map(listItem).join('')||para('Use the star on a question to save it here.')}<h2>Course materials</h2><p>The 18 topics and four synthesis questions follow the Fall 2026 mock final. Quiz versions that repeat another section are counted once. Discussion 7 supplies the countability definitions because Note 12 was unavailable.</p><div class="row marg">${btn('Mock final ↗',"pdf('mock')",'outline')}${[8,9,11,13,...Array.from({length:13},(_,i)=>i+15)].map(n=>btn('Note '+n+' ↗',`pdf('n${n}')`,'link')).join('')}</div>`
+}
+function toggleChat(){let c=$('#chat');c.hidden=!c.hidden;document.body.classList.toggle('talk',!c.hidden);if(!c.hidden)showChat()}
+function showChat(){
+ let c=$('#chat'),t=L[topic],name=active?.id||'t'+topic,history=chatHistory[name]??=[]
+ c.innerHTML=`<div class="row spread"><b>Study help</b>${btn('Close ×','toggleChat()','link')}</div><small>${esc(active?.title||t.title)} · This local helper finds explanations from the workbook by topic or part.</small><div id="messages">${history.map(([x,y])=>`<p class="ask">${esc(x)}</p><p>${esc(y)}</p>`).join('')}</div><div class="row">${btn('Where do I start?',`ask('Where do I start?')`,'link')}${btn('Which formula?',`ask('Which formula?')`,'link')}${active?btn('Walkthrough','toggleChat();helpMe()','link'):''}</div><form onsubmit="event.preventDefault();ask(this.elements.prompt.value)"><input name="prompt" required aria-label="Ask for help" placeholder="Ask about a concept or part."><button class="primary">Ask</button></form>`
+ $('#messages').scrollTop=$('#messages').scrollHeight
+}
+function ask(x){
+ let t=L[topic],a=active,name=a?.id||'t'+topic,r='',s=x.toLowerCase(),index=s.match(/(?:part|step)\s*\(?([a-h1-9])(?:[.)( ]+([iv]+))?|\(([a-h])\)/i)
+ if(!x.trim())return
+ if(index&&a?.kind==='Mock final'){
+ let code=(index[1]||index[3])+(index[2]?'.'+index[2]:'')
+ r=t.ans.filter(v=>v[0]===code||v[0].startsWith(code+'.')).map(v=>partname(v[0])+'. '+v[1]+(/hint/.test(s)?'':'\n'+v[2])).join('\n')
+ }else if(index&&a?.match){let code=index[1]||index[3];r=L[byId[a.match].topics[0]].ans.filter(v=>v[0].startsWith(code)).map(v=>v[1]+' '+v[2]).join('\n')}
+ else if(index&&a){r='The course solution for '+a.ref+' is available under Walkthrough. Expand the page for the requested part.\n'+t.more[0]}
+ else if(/start|first step|hint/.test(s))r=a?.kind==='Mock final'?t.ans[0][1]:t.p[0]+'\n'+t.p[2]
+ else if(/which formula|what formula|which rule/.test(s))r=t.formula+'\n'+t.more[0]
+ else if(/example|simpler|again/.test(s))r=t.ex.join('\n')
+ else{
+ let words=s.match(/[a-z0-9]{3,}/g)?.filter(w=>!'why how what can you the this that does are which when for and with explain from have about mean help'.split(' ').includes(w))||[]
+ let matches=[]
+ for(let l of L.slice(1)){
+ let lines=[...l.p,...l.more,l.formula,...l.ex.slice(1)]
+ if(a?.kind==='Mock final'&&t===l)lines.push(...l.ans.map(v=>v[2]))
+ for(let line of lines){
+ let score=words.reduce((n,w)=>n+(line.toLowerCase().includes(w)?w.length:0),0)
+ if(score)matches.push({line,l,score:score*(l===t?1.6:1)})
+ }}
+ let z=matches.sort((p,q)=>q.score-p.score)[0]
+ if(z)r=z.line+'\n\n'+z.l.title+' · '+z.l.refs.map(k=>k.replace(/^d7\./,'Discussion 7, p. ').replace(/^(\d+)\./,'Note $1, p. ')).join(' · ')
+ }
+ chatHistory[name].push([x,r||'I could not identify a matching explanation. Name the concept, ask for an example, or open the walkthrough for this question.']);showChat();$('#chat input').focus()
+}
+if(offline||location.hash)boot(location.hash)
+</script></body></html>
