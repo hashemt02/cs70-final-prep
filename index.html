@@ -98,6 +98,9 @@ nav{flex-shrink:1;min-width:0}
 .ideas{margin:10px 0;padding-left:20px}.ideas li{margin:6px 0}.ideas .found b{color:#15803d}.ideas .missing b{color:#b91c1c}[data-theme=dark] .ideas .found b{color:#6ee7a0}[data-theme=dark] .ideas .missing b{color:#fca5a5}
 .review{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:12px 0;padding:14px;border-radius:10px;background:var(--subtle,#f3f6fc)}[data-theme=dark] .review{background:#1c283c}[id^=result] p{margin:8px 0}
 .partWhy>div{margin-top:8px}
+main.solving{max-width:1700px}@media(min-width:1051px){main.solving{padding-inline:28px}}.solveWrap{container-type:inline-size}.reply>h2{margin-top:0}
+@container(min-width:820px){.solve{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}.asked{position:sticky;top:calc(var(--bar) + 76px);max-height:calc(100vh - var(--bar) - 92px);overflow-y:auto}.asked .problem,.reply>h2{margin-top:0}.reply textarea{width:100%}}
+.asked .problem{padding:8px}
 </style></head><body><section id="lock"><div class="logo">70</div><small>CS 70 &nbsp; / &nbsp; FALL 2026</small><h1>Final exam prep</h1><p id="notice">Open your private link to read the workbook. You can also paste the complete link below. Your browser unlocks the course files on this device.</p><form id="unlock"><input aria-label="Private link" type="password" required placeholder="Paste your private link here." autocomplete="off"><button class="primary">Open workbook</button></form></section><div id="app" hidden><header></header><aside></aside><main></main><section id="chat" hidden></section><dialog></dialog></div><script>let offline;/*OFFLINE*/
 let exams=[],past=[],chosenExams,chosenTopics,needle='',paperIndex={},topicNames={},exMatches=[],exOrder='shuffle',exAmount=5,exMinutes=0
 function themeInit(){
@@ -234,11 +237,12 @@ function archiveQuestion(){
  return `<div class="row spread archiveAction">${btn('← Back to filters',"go('Past exams')",'link')}${btn(S.saved[q.id]?'★ Saved':'☆ Save','markSaved(this)','outline')}</div>
  <div class="eyebrow">${esc(q.ref)}</div><h1>${esc(q.title)}</h1><div class="row">${q.topics.map(id=>tag(esc(topicNames[id]))).join('')}</div>
  <div class="sticky row spread"><div class="row">${btn('←',`jump(${i-1})`,'outline',i?'aria-label="Previous question"':'disabled')}<select aria-label="Question number" onchange="jump(+this.value)" style="max-width:135px">${s.ids.map((id,k)=>`<option ${i===k?'selected':''} value="${k}">${k+1} / ${n} ${s.marks[id]?'✓':''}</option>`).join('')}</select>${btn(i<n-1?'Next →':'Finish',`jump(${i+1})`,'outline')}</div><b id="clock"></b><div class="row acts">${btn('Help','helpMe()','outline')}${btn('Check solution','checkSolution()','primary')}</div></div>
- <div class="problem">${q.img.map(f=>img(f,q.ref+' · '+q.title)).join('')}</div>
+ <div class="solveWrap"><div class="solve"><div class="asked"><div class="problem">${q.img.map(f=>img(f,q.ref+' · '+q.title)).join('')}</div>
  <div class="row spread">${btn('Open exam PDF ↗',`original('${e.id}',false,${q.pg})`,'link')}${paperControl()}</div>
  <details id="help"><summary>How should I approach this question?</summary><ul class="paperHelp">${exHelp(q)}</ul></details>
- <h2>Your work</h2><p class="small">Label each part as it appears on the page. Your work is saved in this browser.</p>
- <textarea rows="8" aria-label="Your answer and reasoning" placeholder="Write your reasoning for all parts here." oninput="writePart('',this.value)">${esc(S.work[q.id]?.['']||'')}</textarea>
+ </div><div class="reply"><h2>Your work</h2><p class="small">Label each part as it appears on the page. Your work is saved in this browser.</p>
+ <textarea rows="16" aria-label="Your answer and reasoning" placeholder="Write your reasoning for all parts here." oninput="writePart('',this.value)">${esc(S.work[q.id]?.['']||'')}</textarea>
+ </div></div></div>
  <section id="solutionPanel">${solutionPanel(q)}</section>
  <div class="row spread">${btn('Open solution PDF ↗',`original('${e.id}',true,${q.sp})`,'link')}${btn('Finish and review','finish()','link')}</div>
  <div class="card blue"><h3>How did you do?</h3><p>Compare every part of your work with the official solution before marking the question complete.</p><div class="row marg">${btn('I need more practice',"grade('retry')",'outline')}${btn('I got it right →',"grade('ok')",'primary')}</div></div>`
@@ -562,7 +566,7 @@ How to help:
 Write in complete, plain sentences. Keep answers short enough to read in a small side panel, unless the student asks for a full walkthrough. The panel cannot display LaTeX or tables, so write math in plain Unicode, for example P(A ∩ B), Σ, x² and E[X].`
 async function image64(f){
  const b=await (await fetch(await asset(f))).blob()
- return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok({type:'image',source:{type:'base64',media_type:'image/webp',data:r.result.split(',')[1]}});r.onerror=no;r.readAsDataURL(b)})
+ return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok({type:'image',source:{type:'base64',media_type:b.type,data:r.result.split(',')[1]}});r.onerror=no;r.readAsDataURL(b)})
 }
 async function tutorContext(q){
  const lessonText=n=>{const t=topicInfo(n,q);return t.title+'\n'+[t.rule,t.formula,...t.more].filter(Boolean).join('\n')}
@@ -630,7 +634,15 @@ async function asset(file){
  bytes=(await cache.get(n)).slice(start,start+len)
  if(cache.size>10)cache.delete(cache.keys().next().value)
  }
- return urls[file]=URL.createObjectURL(new Blob([bytes],{type:file.endsWith('pdf')?'application/pdf':'image/webp'}))
+ let blob=new Blob([bytes],{type:file.endsWith('pdf')?'application/pdf':'image/webp'})
+ if(data.cuts[file])blob=await trim(blob,data.cuts[file])
+ return urls[file]=URL.createObjectURL(blob)
+}
+async function trim(blob,cuts){
+ const b=await createImageBitmap(blob),c=document.createElement('canvas'),x=c.getContext('2d');let from=0,to=0
+ c.width=b.width;c.height=b.height-cuts.reduce((n,[s,t])=>n+t-s,0)
+ for(const [s,t] of [...cuts,[b.height,b.height]]){if(s>from)x.drawImage(b,0,from,b.width,s-from,0,to,b.width,s-from);to+=s-from;from=t}
+ return new Promise(ok=>c.toBlob(v=>ok(v||blob),'image/webp',.95))
 }
 function img(f,a){return `<img data-file="${f}" tabindex="0" role="button" onclick="zoom(this)" onkeydown="if(event.key==='Enter')zoom(this)" alt="${esc(a)}">`}
 async function hydrate(){
@@ -696,6 +708,7 @@ function render(top=true){
  L.slice(1).forEach(t=>{if(groups[t.id])side+='<label>'+groups[t.id]+'</label>';side+=sideBtn(t.title,t.id,`learn(${t.id})`,topic===t.id&&mode==='Learn',S.learned[t.id])})
  }
  $('aside').innerHTML=side;$('aside').scrollTop=scroll
+ el.classList.toggle('solving',!!active)
  el.innerHTML=active?(active.paper?archiveQuestion():question()):mode==='Past exams'?archiveView():mode==='Learn'?lesson():mode==='Review'?review():mode==='Mock final'?mock():mixer()
  if(!active&&mode==='Past exams')syncFilters()
  if(active&&S.session.pos===0)$('aside').scrollTop=0
@@ -811,9 +824,10 @@ function check(i){
 }
 function question(){
  let q=active,t=L[topic],s=S.session,m=q.kind==='Mock final',i=s.pos,n=s.ids.length
- return `<div class="eyebrow">${esc(q.ref)} &nbsp; / &nbsp; ${i+1} of ${n}</div><h1>${esc(q.title)}</h1><div class="row spread">${tag(levels[q.level],'e'+q.level)}<div class="row">${btn(S.saved[q.id]?'★ Saved':'☆ Save','markSaved(this)','link')}${btn('Open lesson',`learn(${topic})`,'link')}</div></div><div class="sticky row spread"><div class="row">${btn('←','jump('+(i-1)+')','outline',i?'aria-label="Previous question"':'disabled')}<select aria-label="Question number" onchange="jump(+this.value)" style="max-width:135px">${s.ids.map((id,k)=>`<option ${i===k?'selected':''} value="${k}">${k+1} / ${n} ${s.marks[id]?'✓':''}</option>`).join('')}</select>${btn(i<n-1?'Next →':'Finish',`jump(${i+1})`,'outline')}</div><b id="clock"></b><div class="row acts">${btn('Help',`helpMe()`,'outline')}${btn('Check solution','checkSolution()','primary')}</div></div><div class="problem">${q.img.map(f=>img(f,q.ref+' · '+q.title)).join('')}</div><small>Select a page to enlarge it. Your answers are saved in this browser.</small>${paperControl()}
+ return `<div class="eyebrow">${esc(q.ref)} &nbsp; / &nbsp; ${i+1} of ${n}</div><h1>${esc(q.title)}</h1><div class="row spread">${tag(levels[q.level],'e'+q.level)}<div class="row">${btn(S.saved[q.id]?'★ Saved':'☆ Save','markSaved(this)','link')}${btn('Open lesson',`learn(${topic})`,'link')}</div></div><div class="sticky row spread"><div class="row">${btn('←','jump('+(i-1)+')','outline',i?'aria-label="Previous question"':'disabled')}<select aria-label="Question number" onchange="jump(+this.value)" style="max-width:135px">${s.ids.map((id,k)=>`<option ${i===k?'selected':''} value="${k}">${k+1} / ${n} ${s.marks[id]?'✓':''}</option>`).join('')}</select>${btn(i<n-1?'Next →':'Finish',`jump(${i+1})`,'outline')}</div><b id="clock"></b><div class="row acts">${btn('Help',`helpMe()`,'outline')}${btn('Check solution','checkSolution()','primary')}</div></div><div class="solveWrap"><div class="solve"><div class="asked"><div class="problem">${q.img.map(f=>img(f,q.ref+' · '+q.title)).join('')}</div><small>Select a page to enlarge it. Your answers are saved in this browser.</small>${paperControl()}
  <details id="help"><summary>Help and walkthrough</summary><h3>How do I start?</h3>${para(m?t.ans[0][1]:t.p[0])}${para(t.p[2])}<div class="formula">${esc(t.formula)}</div>${t.more.map(para).join('')}${refs(t)}${m?`<p class="small">These are workbook hints. Each part below has its own full explanation.</p>${t.ans.map(a=>`<details><summary>${partname(a[0])}</summary>${para(a[1])}${para(a[2])}</details>`).join('')}`:`<p>The official solution gives the steps for this specific question. Select Check solution when you want to see it.</p>`}</details>
- <h2>Your work</h2><p class="small">${m?'Select Check this part to see whether your answer is right and why. These walkthroughs were written for this workbook.':partsOf(q)[0].f.length?'Type your final answer for each part. You do not have to simplify it. Select Check this part to see whether it is right and why.':'Write your work here. Select Check solution to have it reviewed.'}</p>${partsOf(q).map((r,j)=>field(q,r,j)).join('')}
+ </div><div class="reply"><h2>Your work</h2><p class="small">${m?'Select Check this part to see whether your answer is right and why. These walkthroughs were written for this workbook.':partsOf(q)[0].f.length?'Type your final answer for each part. You do not have to simplify it. Select Check this part to see whether it is right and why.':'Write your work here. Select Check solution to have it reviewed.'}</p>${partsOf(q).map((r,j)=>field(q,r,j)).join('')}
+ </div></div></div>
  <section id="solutionPanel">${solutionPanel(q)}</section><div class="card blue"><h3>How did you do?</h3><p>${q.pass?'The mock requires '+q.pass+' correct '+(q.pass===1?'answer':'answers')+' for this topic. Use the printed scoring instructions above.':'Check the full question before marking it complete.'}</p><div class="row marg">${btn('I need more practice',"grade('retry')",'outline')}${btn('I got it right →',"grade('ok')",'primary')}</div>${btn('Finish and review','finish()','link')}</div>`
 }
 function helpMe(){let h=$('#help');h.open=true;h.style.scrollMarginTop='185px';h.scrollIntoView({behavior:'smooth'})}
