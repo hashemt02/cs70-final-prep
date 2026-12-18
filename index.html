@@ -101,8 +101,6 @@ nav{flex-shrink:1;min-width:0}
 main.solving{max-width:1700px}@media(min-width:1051px){main.solving{padding-inline:28px}}.solveWrap{container-type:inline-size}.reply>h2{margin-top:0}
 @container(min-width:820px){.solve{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}.asked{position:sticky;top:calc(var(--bar) + 76px);max-height:calc(100vh - var(--bar) - 92px);overflow-y:auto}.asked .problem,.reply>h2{margin-top:0}.reply textarea{width:100%}}
 .asked .problem{padding:8px}
-
-.steps{margin:.4em 0 .6em 1.2em;padding:0}.steps li{margin:.35em 0;line-height:1.5}.tip{color:inherit;background:rgba(224,168,0,.14);border-left:3px solid #e0a800;padding:.45em .7em;margin:.5em 0;border-radius:4px}
 </style></head><body><section id="lock"><div class="logo">70</div><small>CS 70 &nbsp; / &nbsp; FALL 2026</small><h1>Final exam prep</h1><p id="notice">Open your private link to read the workbook. You can also paste the complete link below. Your browser unlocks the course files on this device.</p><form id="unlock"><input aria-label="Private link" type="password" required placeholder="Paste your private link here." autocomplete="off"><button class="primary">Open workbook</button></form></section><div id="app" hidden><header></header><aside></aside><main></main><section id="chat" hidden></section><dialog></dialog></div><script>let offline;/*OFFLINE*/
 let exams=[],past=[],chosenExams,chosenTopics,needle='',paperIndex={},topicNames={},exMatches=[],exOrder='shuffle',exAmount=5,exMinutes=0
 function themeInit(){
@@ -330,9 +328,6 @@ function gradeExpr(f,text){
  const all=g=>a.every((v,i)=>near(x[i],g(v)))
  if(f.p===1&&all(v=>1-v))return res('wrong','You found the probability of the opposite event. Subtract your answer from 1.')
  if(all(v=>-v))return res('wrong','The size is right, but the sign is wrong.')
- if(f.p===1&&!vars.length&&near(x[0],100*a[0]))return res('wrong','You wrote the probability as a percentage. Write it as a number between 0 and 1, such as '+pretty(a[0])+'.')
- if(!vars.length&&Number.isInteger(a[0])&&Math.abs(a[0])>2&&(near(x[0],a[0]+1)||near(x[0],a[0]-1)))return res('wrong','Your answer is off by one. Check the endpoints: did you include both the first and the last value, or count 0 when you should not have?')
- if(f.p===1&&!vars.length&&a[0]<1&&near(x[0],a[0]/(1-a[0])))return res('wrong','You found the odds, which is P[E] / P[not E]. A probability is the number of favorable outcomes divided by all outcomes.')
  if(all(v=>1/v))return res('wrong','Your fraction is upside down.')
  if(all(v=>v*v))return res('wrong','Your answer is the square of the correct value.')
  if(a.every(v=>v>0)&&all(Math.sqrt))return res('wrong','Your answer is the square root of the correct value.')
@@ -404,7 +399,7 @@ function partsOf(q){
  const [a,n]=p.split('.'),d=same?.[a]
  let f=d?(n?d.f.filter(x=>x.l.startsWith('('+n+')')):d.f):[]
  if(!d&&target){const o=[tfOptions,sizeOptions,halfOptions].find(o=>target in o);f=[o?{t:'pick',l:'Choose an answer',o:Object.values(o),a:o[target],w:{}}:{t:'expr',l:'Final answer',a:target,w:[]}]}
- return {p,f,hint,why:d?.why?(hint?'Start here: '+hint+'\n':'')+d.why:(hint?'Start here: '+hint+'\n':'')+why.split(/(?<=[.!?”])\s+(?=[A-Z(“])/).join('\n')}})
+ return {p,f,hint,why}})
 }
 function fieldValue(q,p,j,f){const w=S.work[q.id]||{},k=p+'#'+j;return f.t==='integral'?{lo:w[k+'.lo'],hi:w[k+'.hi'],f:w[k+'.f']}:w[k]}
 function gradePart(q,r){
@@ -412,13 +407,6 @@ function gradePart(q,r){
  return {all,s:!all.length?'none':all.every(x=>x.s==='blank')?'blank':['wrong','unread','blank','idea'].find(has)||'right'}
 }
 const verdicts={right:['Your answer is correct.','good'],wrong:['Your answer is not correct.','bad'],unread:['I could not read your answer.','bad'],blank:['You have not answered this yet.',''],idea:['I checked your proof for the required ideas.',''],none:['I cannot grade this part by myself.','']}
-function whyHtml(t){
- let s=t.includes('\n')?t.split('\n'):t.split(/(?<=[.!?”])\s+(?=[A-Z(“])/)
- s=s.map(x=>x.trim()).filter(Boolean)
- if(s.length<2)return para(t)
- const tips=s.filter(x=>/^(Watch out|Check)[:.]/.test(x)),main=s.filter(x=>!tips.includes(x))
- return `<ol class="steps">${main.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`+tips.map(x=>`<p class="tip">${esc(x)}</p>`).join('')
-}
 function reviewHtml(q,r,open){
  const g=gradePart(q,r),some=g.all.some(x=>x.s!=='blank'),many=g.all.length>1
  const lines=g.all.map(x=>{
@@ -426,7 +414,7 @@ function reviewHtml(q,r,open){
  const head=many?x.f.l+': '+{right:'This is correct. ',wrong:'This is not correct. ',unread:'',idea:''}[x.s]:''
  return (head||x.m?para(head+(x.m||'')):'')+(x.steps?`<ul class="ideas">${x.steps.map(([t,ok])=>`<li class="${ok?'found':'missing'}"><b>${ok?'Found':'Not found'}.</b> ${esc(t)}</li>`).join('')}</ul><p class="small">This check only looks for words that go with each idea. It cannot tell whether your argument is valid. Read your proof against the official solution as well.</p>`:'')}).join('')
  const v=verdicts[many&&g.s==='blank'&&some?'blank':g.s],label=many&&g.s==='wrong'?'Part of your answer is not correct.':many&&g.s==='blank'&&some?'You have not finished this part.':v[0]
- const body=r.why?g.s==='right'?`<strong>How to solve it, step by step</strong>${whyHtml(r.why)}`:`<details ${open?'open':''}><summary>${g.s==='wrong'?'Show the step-by-step solution.':'Show the step-by-step solution.'}</summary>${whyHtml(r.why)}</details>`:''
+ const body=r.why?g.s==='right'?`<strong>Why is this correct?</strong>${para(r.why)}`:`<details ${open?'open':''}><summary>${g.s==='wrong'?'Show the correct reasoning.':'Show the solution and the reasoning.'}</summary>${para(r.why)}</details>`:''
  return tag(label,v[1])+(g.s==='none'?'':g.s==='blank'&&!some?'':lines)+`<div class="why">${body}</div>`
 }
 function reviewWords(q){return partsOf(q).filter(r=>r.f.length).map(r=>{const g=gradePart(q,r);return partname(r.p)+': '+verdicts[g.s][0]+g.all.filter(x=>x.m).map(x=>' '+x.m).join('')+(g.s==='blank'?'':' '+r.why)}).join('\n\n')}
